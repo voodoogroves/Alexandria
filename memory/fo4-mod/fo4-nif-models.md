@@ -1,6 +1,6 @@
 ---
 name: fo4-nif-models
-description: Writing or rebuilding FO4 .nif models with your own scripts (skinned armor pieces from vanilla shapes), and finding why a model crashes the game.
+description: Writing or rebuilding FO4 .nif models with your own scripts (skinned armor pieces from vanilla shapes, junk merged into vanilla armor), and finding why a model crashes the game.
 applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-27
@@ -27,6 +27,18 @@ Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* fr
 - Vertex layout word: static `0x0001B00000430205` (20 bytes: position, UV, normal, tangent) becomes skinned `0x0005B00050430208` (32 bytes: adds four half-float weights and four bone indices). Other layouts exist. *(read)*
 - Set the skinned bit `0x2` in the shader's first flag word (offset 16). *(read; that it is required is untested)*
 - The shader and its `BSShaderTextureSet` can be copied from the source model; repoint the texture set block reference (offset 40) and both strings. *(read)*
+
+## Merging junk into a vanilla armor model
+
+Adding objects to a vanilla skinned armor piece, so they are part of it. Worked for two power armor legs and a torso. *(in game, 2026-11-27)* Writer: Rhodes `scripts/nif/writeleg.py`.
+
+- **Keep every vanilla block byte for byte.** Append new blocks; change only the root node's child list, and add new strings at the end of the table.
+- Each added object: a skinned `BSTriShape` wholly weighted to **one existing bone node**, stored in that bone's coordinates with an identity skin transform, plus its own `BSSkin::Instance`, `BSSkin::BoneData`, shader, texture set and, if the source has one, `NiAlphaProperty`.
+- A copied shader keeps its look: material file or inline textures. Remap **every** string index (shader name, root material, alpha name) and set the skinned bit. If your vertices have no colours, clear the vertex-colour flag (`0x20`, second flag word). A shader may have no texture set (`-1`).
+- Bend flat plates by cutting triangles finer, blending UVs and normals.
+- A see-through wire look: a band of our own with the base game's chain-link texture, using the shader of the Overboss leg's `ChainLleg` shape (two-sided, alpha test). Texture density 0.0176 per model unit.
+- `nifpreview.py`'s `shapes()` **already applies node transforms**; applying them again turns rotated sources (a hubcap) inside out.
+- Point a model mod (`OMOD`) on a new armor piece's template at the file: a crafted power armor piece shows it.
 
 ## Format reference
 
