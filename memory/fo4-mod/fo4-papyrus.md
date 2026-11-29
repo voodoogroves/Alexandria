@@ -5,13 +5,13 @@ applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-28
 ---
-We have not written or compiled a script yet. Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki.
+Compiling works on the Deck (2026-11-28; setup and command in `fo4-deck-mo2-setup`); no script of ours has run in game yet. Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki.
 
-## Tools on the Deck (present 2026-11-28, not run)
+## Tools on the Deck (2026-11-28)
 In the `Fallout 4` game folder, from the Creation Kit install:
 - Compiler: `Papyrus Compiler/PapyrusCompiler.exe`.
 - Sources: `Data/Scripts/Source/Base/Base.zip`, plus one zip each for the DLCs and Creation Club. Unzip into scratch to read; never commit them.
-- The Kit itself crashed at startup on 2026-11-26. Whether the compiler runs under Proton's Wine is untested.
+- The Kit itself crashed at startup on 2026-11-26. The compiler runs under Proton's Wine without it.
 
 ## Class hierarchy *(source)*
 - `ScriptObject` is the root. `Form`, `Alias` and `ActiveMagicEffect` extend it.
