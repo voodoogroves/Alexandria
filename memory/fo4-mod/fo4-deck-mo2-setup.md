@@ -1,6 +1,6 @@
 ---
 name: fo4-deck-mo2-setup
-description: Rebuilding Mod Organizer 2 and F4SE on a new or reset Steam Deck, recovery and troubleshooting.
+description: Rebuilding Mod Organizer 2, F4SE and the Papyrus compiler on a new or reset Steam Deck, recovery and troubleshooting.
 applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-23
@@ -73,6 +73,35 @@ mo2-lint uninstall -g fallout4
 ```
 
 It removes the redirector, the Steam wrapper, the launch option, and every tracked F4SE file. Verified clean on 2026-11-23: no leftover `f4se_1_10_163.dll`. Then install again.
+
+## Papyrus compiler
+
+Compiling from the command line worked on 2026-11-28: the Creation Kit's `PapyrusCompiler.exe` (2.8.0.4) under Proton 11.0's Wine, first try, no Caprica needed. Running a compiled script in game is not yet tested.
+
+1. Install the **Creation Kit** from Steam (app `1946160`). The compiler lands in the game folder under `Papyrus Compiler/`, the base sources in `Data/Scripts/Source/Base/Base.zip`. The Kit itself crashed at startup here (2026-11-26); the compiler does not need it to start.
+2. Back up the game's `Data/Scripts` before changing anything in it. Compiling as below writes nothing there.
+3. Keep sources, Wine prefix and output in `~/Games/papyrus/`, outside the game folder and every repo. Unzip the base sources once:
+
+```bash
+G="$HOME/.local/share/Steam/steamapps/common/Fallout 4"
+mkdir -p ~/Games/papyrus/{base,prefix,out,src}
+python3 -I -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$G/Data/Scripts/Source/Base/Base.zip" ~/Games/papyrus/base
+```
+
+4. Compile. Script `NS:Name` is read from `NS/Name.psc` under an import folder (`src` here) and written to `out/NS/Name.pex`:
+
+```bash
+G="$HOME/.local/share/Steam/steamapps/common/Fallout 4"
+W="$HOME/.local/share/Steam/steamapps/common/Proton 11.0/files/bin/wine"
+flatpak-spawn --host env WINEPREFIX="$HOME/Games/papyrus/prefix" WINEDEBUG=-all "$W" \
+  "$G/Papyrus Compiler/PapyrusCompiler.exe" "NS:Name" -f="Institute_Papyrus_Flags.flg" \
+  -i='Z:\home\deck\Games\papyrus\src;Z:\home\deck\Games\papyrus\base' -o='Z:\home\deck\Games\papyrus\out'
+```
+
+- `flatpak-spawn --host` is for the VS Code Flatpak shell; drop it in Konsole.
+- The separate prefix was created by the first run. Success prints `Compilation succeeded`; check that the `.pex` is new.
+- The `.pex` goes in an MO2 mod under `Scripts/NS/`, never straight into the game folder.
+- A project can wrap this: `fo4-pax` `build/compile.sh`.
 
 ## Fallout 4 caveats *(upstream)*
 
