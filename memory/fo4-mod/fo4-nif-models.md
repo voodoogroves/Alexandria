@@ -5,7 +5,7 @@ applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-29
 ---
-Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* from outside docs, not checked here. Game 1.11.240, model stream version 130. Writers and preview tools: Rhodes `scripts/nif/`.
+Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* from outside docs, not checked here. Game 1.11.240, model stream version 130. Writers: `fo4-pax` `models/`; the shared previewer: Rhodes `scripts/nif/nifpreview.py`.
 
 ## String references: the random crash
 
@@ -30,7 +30,7 @@ Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* fr
 
 ## Merging junk into a vanilla armor model
 
-Adding objects to a vanilla skinned armor piece, so they are part of it. Worked for two power armor legs and a torso. *(in game, 2026-11-27)* Writer: Rhodes `scripts/nif/writeleg.py`.
+Adding objects to a vanilla skinned armor piece, so they are part of it. Worked for two power armor legs and a torso. *(in game, 2026-11-27)* Writer: `fo4-pax` `models/writeleg.py`.
 
 - **Keep every vanilla block byte for byte.** Append new blocks; change only the root node's child list, and add new strings at the end of the table.
 - Each added object: a skinned `BSTriShape` wholly weighted to **one existing bone node**, stored in that bone's coordinates with an identity skin transform, plus its own `BSSkin::Instance`, `BSSkin::BoneData`, shader, texture set and, if the source has one, `NiAlphaProperty`.
@@ -48,6 +48,9 @@ Adding objects to a vanilla skinned armor piece, so they are part of it. Worked 
 - Generated shapes (bolts, straps, wire links): reuse the armor model's own shader and texture, anchored at a texture spot near the part with a flat projection (about 0.004 texture units per model unit). It reads as the suit's metal. *(in game)*
 - Chain made of modeled links is heavy (about 6,000 triangles and 700 KB for two turns); no slowdown reported. A see-through band is far cheaper for wire.
 - Offline previews show shape only: no textures or transparency.
+
+- A bone the model lacks can be added as a `NiNode` (the skeleton pose, no children) in the root's child list. *(in game)*
+- A static source with vertex colours (layout `0x3b00005430206`): drop the last 4 bytes of each vertex and clear the shader's vertex-colour flag. *(in game)*
 
 ## Format reference
 

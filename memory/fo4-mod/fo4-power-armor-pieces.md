@@ -15,7 +15,7 @@ Tags: *(in game)* tested by playing; *(read)* seen in the files; *(inferred)* no
 5. Effects last.
 
 ## Crafted piece records *(in game)*
-Builder: Rhodes `scratch/pax/test1/build_test1.py` (may move to the project repo; look there too).
+Builder: `fo4-pax` `build/build_plugin.py`; the whole mod: `build/build.sh`.
 - A copy of the vanilla `ARMO` with its own health (`DATA`), armor (`FNAM`, first 2 bytes) and energy (`DAMA`).
 - A copy of the vanilla model mod (`OMOD`, its `DATA` unchanged) with our model path.
 - One default template combination: our model mod, a lining mod, the null misc mod `00077D3A`. Vanilla's extra non-default torso combinations were left out.
@@ -37,6 +37,9 @@ Each added object rides one bone (method: `fo4-nif-models`). Bone names are in t
 | Chest front | `Chest` |
 | Upper back | `Tank_Armor` |
 | Forearm items | `LArm_ForeArm1`, `RArm_ForeArm1` |
+| Inside a shoulder's wire fence | `L_Pauldron`, `R_Pauldron` |
+| Helmet | `HEAD` |
+| Belt-level items on the torso | `Pelvis` |
 
 ## Placement landmarks (Raider; measure again on another suit)
 - Suit coordinates (skeleton posed): X to the wearer's right, Y forward, Z up. Knee bone about 60 high, chest bone 106.
@@ -52,10 +55,18 @@ Each added object rides one bone (method: `fo4-nif-models`). Bone names are in t
 - **Without it the third-person model shows in first person** and a long weapon fills the view.
 - The vanilla Raider `_1st` arm is only a short forearm (about -0.5 to 20 along the bone on the right, -8 to 20 on the left; third person reaches about 27) with the one forearm bone. **Fit the mount to that model**, or parts float: a chain and strap fitted to the full arm hung in mid-air.
 - What worked: smaller and lower weapon ending about at the knuckles, tall fins cut down, no chain or strap.
-- Added parts bob with the walk; a long part shows it more. They share the vanilla bone. Left as is.
+- Added parts bob with the walk; a long part shows it more. *(in game)* **Fix:** bind the long part to `RArm_Hand`, added as a node posed from `actors\powerarmor\characterassets\1stpersonpowerarmor.nif` (hand 18.5 from the forearm bone there, 27 in third person). It looked steady.
+
+## Fitting junk so it reads *(in game)*
+- The Raider shoulders have a wire fence over a plate: items between show through. Scale up, rest them on the plate, bend soft ones to it (`placeextras.moulded`).
+- Wrap sheet signs round a limb (`placeextras.wrapping`); a flat sheet pushed to the surface floats or creases.
+- Items at one height look planted: slide, tip, vary.
+- A chain wraps only what it is told is there: give it every added piece, or it cuts through.
 
 ## Effects on a worn piece
 `ARMO` `EITM` on a power armor piece works with an add-perk enchantment: `fo4-perks-and-damage`. Recipes that consume the vanilla piece: `fo4-recipes-and-gates`.
 
-## Tools (Rhodes `scripts/nif/`)
-`writeleg.py` writes legs, torso and arms (`--piece`); `placeharness.py`, `placeblade.py`, `placeram.py` position the parts and **hold Raider measurements** as constants; `placeset.py` draws a whole set; `nifpreview.py` lists and renders models. A new suit needs its own placement numbers.
+## Tools (`fo4-pax` `models/`)
+`writeleg.py` writes every piece (`--piece`); `placeharness.py`, `placeblade.py`, `placeram.py`, `placerack.py`, `placehelm.py`, `placeextras.py` position the parts and **hold Raider measurements** as constants; `nifpreview.py` lists and renders models. A new suit needs its own placement numbers.
+
+Model builds: one at a time under `ulimit -v`. `placeharness.fit` finely subdivides anything given its two sign colour numbers (1, 7); using one for another item made builds run for an hour.
