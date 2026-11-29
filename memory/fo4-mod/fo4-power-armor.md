@@ -7,6 +7,8 @@ verified: 2026-11-27
 ---
 Tags: *(in game)* tested by playing; *(read)* read from plugin or model files; *(inferred)* not tested. Source: PAX.
 
+Crafted pieces with their own models, placement by bone and first-person arms: `fo4-power-armor-pieces`.
+
 ## Wearing an extra item in power armor
 - **Plain apparel is refused** in the suit ("you can not equip that in power armor"), even with an armor addon that lists `PowerArmorRace`. *(in game)*
 - **A piece with keyword `ArmorTypePower` `0004D8A1` and health 100 equips and shows** on the suit: a new `ARMO` + `ARMA` (race Human, additional race `PowerArmorRace` `0001D31E`, a free body slot), pointing at a vanilla skinned model. *(in game)* Which of the keyword or health is needed was not separated.

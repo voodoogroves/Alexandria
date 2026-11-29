@@ -3,7 +3,7 @@ name: fo4-gotchas-testing
 description: Standing rules for assets, hand-offs and in-game tests. Read at the start of any FO4 mod work.
 applies-to: [fo4-mod]
 kind: gotcha
-verified: 2026-11-26
+verified: 2026-11-29
 ---
 
 # Asset and testing gotchas
@@ -23,3 +23,4 @@ Detail: `fo4-testing`, `fo4-deck-workflow`, `fo4-materials-and-models`.
 - Hits to kill is too noisy to judge a damage effect: compare per-hit numbers on the SKK dummy. The dummy cannot show a stagger; use a live enemy.
 - Fandom and Nexus have refused automated reads: do not route around it; ask for pasted text. Treat AI-generated record details as leads until read.
 - Say what is verified in game and what is only built or read.
+- For anything visual, render mockup pictures and let the owner adjust them before building a model; then add one object per in-game round.

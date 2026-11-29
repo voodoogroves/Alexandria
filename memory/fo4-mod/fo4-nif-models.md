@@ -3,7 +3,7 @@ name: fo4-nif-models
 description: Writing or rebuilding FO4 .nif models with your own scripts (skinned armor pieces from vanilla shapes, junk merged into vanilla armor), and finding why a model crashes the game.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-27
+verified: 2026-11-29
 ---
 Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* from outside docs, not checked here. Game 1.11.240, model stream version 130. Writers and preview tools: Rhodes `scripts/nif/`.
 
@@ -37,8 +37,17 @@ Adding objects to a vanilla skinned armor piece, so they are part of it. Worked 
 - A copied shader keeps its look: material file or inline textures. Remap **every** string index (shader name, root material, alpha name) and set the skinned bit. If your vertices have no colours, clear the vertex-colour flag (`0x20`, second flag word). A shader may have no texture set (`-1`).
 - Bend flat plates by cutting triangles finer, blending UVs and normals.
 - A see-through wire look: a band of our own with the base game's chain-link texture, using the shader of the Overboss leg's `ChainLleg` shape (two-sided, alpha test). Texture density 0.0176 per model unit.
-- `nifpreview.py`'s `shapes()` **already applies node transforms**; applying them again turns rotated sources (a hubcap) inside out.
+- Check which way a source faces before writing: the preview reader's `shapes()` **already applies node transforms**; applying them again turns rotated sources (a hubcap) inside out.
 - Point a model mod (`OMOD`) on a new armor piece's template at the file: a crafted power armor piece shows it.
+
+## Textures and generated shapes *(PAX, 2026-11-27/28)*
+
+- **Look at the texture before placing a model.** Extract it from `Fallout4 - Textures<n>.ba2` with `baunpack` and convert with `ffmpeg -i file.dds -frames:v 1 file.png`. One street sign board is lettered on one face and plain rust on the other; the plain face went outward first. *(in game)*
+- A road sign may be blank: `highwaysign01` is a green panel whose second shape is the border; `highwaysignletters_d.dds` is a separate alphabet. `signemployeesonly01` carries real lettering (stored sideways). *(in game)*
+- A source shape keeps its own textures, which can surprise: the house frying pan is pale pink enamel. *(in game)*
+- Generated shapes (bolts, straps, wire links): reuse the armor model's own shader and texture, anchored at a texture spot near the part with a flat projection (about 0.004 texture units per model unit). It reads as the suit's metal. *(in game)*
+- Chain made of modeled links is heavy (about 6,000 triangles and 700 KB for two turns); no slowdown reported. A see-through band is far cheaper for wire.
+- Offline previews show shape only: no textures or transparency.
 
 ## Format reference
 

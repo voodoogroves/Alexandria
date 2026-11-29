@@ -3,15 +3,23 @@ name: fo4-recipes-and-gates
 description: Crafting recipes and gating - station and category, HasPerk locks, vanilla gate conditions, Automatron robot unlock globals, two visible prerequisites, a book that grants a perk, unique and broken items.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-26
+verified: 2026-11-29
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the records. Source: the Regalia Eye spec and build spec.
 
 ## Recipes (`COBJ`)
 - All 20 vanilla recipes that create a weapon item (mines and grenades) use the Chemistry Station: `WorkbenchChemlab` `00102158`, category `RecipeUtility` `0006980C`. *(xEdit)*
-- A `HasPerk` condition shows the recipe **greyed**, not hidden. *(in game)* Whether other conditions (a quest stage) hide it is untested.
+- A `HasPerk` condition shows the recipe **greyed**, not hidden. *(in game)* A failed `GetItemCount` condition **hides** the recipe. *(in game, 2026-11-28)* Other conditions (a quest stage) are untested.
 - The craft screen lists **only two** perk prerequisites; a third is enforced but invisible. *(in game)*
 - A recipe condition can see possession (`GetItemCount`) but, as far as we know, not stored gear or whether a holotape was played. *(inferred)* A held perk cannot be stashed, so gate on a perk.
+
+## Recipes that consume gear *(in game, 2026-11-28)*
+- A power armor piece (`ARMO`) and a weapon (Power Fist) work as ingredients in `FVPA`; crafting did not crash. So did a weapon's loose mod (Kremvh's Tooth blade) as a unique ingredient.
+- The station **also takes ingredients from the settlement workshop**, gear included.
+- With two copies carried, the one **carried longest** was used (two crafts). A legendary copy gets no protection, and nothing carries over to the result: legendary, lining, misc.
+- No recipe-only protection found: `GetItemCount` run on the player does not count the workshop, and hides the recipe when it fails. A description (`DESC`) on the recipe **did not show** at the bench. Warn the player somewhere else.
+- Cover for accidental scrapping that worked: backup recipes making the vanilla junk item from several times its scrap components.
+- Not tested: whether a piece on a frame or in an ordinary container is safe.
 
 ## Which conditions vanilla recipes use *(plugin files, 2026-11-25)*
 Recipes using each, in `Fallout4.esm` / `DLCRobot` / `DLCCoast` / `DLCNukaWorld`: `HasPerk` 1009/348/113/185; `GetGlobalValue` 44/400/14/56; `GetStageDone` 33/1/2/75; `GetItemCount` 1/0/0/0 (`co_chem_DN102_FrenzyGrenade` `000A4A95`). `GetStage`, `GetQuestCompleted` (Nuka-World) and `ModdedItemHasKeyword` (apparently filters by what is on the item) also appear.

@@ -3,7 +3,7 @@ name: fo4-perks-and-damage
 description: Perks from equipped items with no script, perk entry points, armor penetration chains, damage resistance formula.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-24
+verified: 2026-11-29
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -12,6 +12,12 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - Chain: `ENCH` (Constant Effect, target Self) -> `MGEF` (archetype "Add Perk" shown as *Unknown 36*, constant, self, hidden; the perk is in `Magic Effect Data / DATA - Data / Perk to Apply`) -> `PERK`. Vanilla's penetration chain is `001F4425 -> 001F4423 -> 001F4166`. Copy and re-point: the ENCH's effect is `Effects / Effect / EFID - Base Effect`. *(xEdit; copies verified in game: `hasperk` is 1 equipped, 0 unequipped)*
 - It attaches through an **OMOD** property `Enchantments ADD <ENCH>`, on a mod in an Upgrade slot (`ap_melee_MeleeMod`). A weapon record's own `EITM`, and weapon-level `ActorValues` stats in the object template, did **not** apply anything. *(in game)*
 - Console check: `player.hasperk <ID>`. Note a perk added by the console (`player.addperk <ID>`) stays; the chain adds and removes it with the item.
+
+## Worn effects on armor: on-hit and punch damage *(in game, 2026-11-28, power armor arms)*
+- The chain above also attaches by the armor record's own **`EITM`** (unlike a weapon record).
+- All entries below: perk entry with three condition tabs, `HasKeyword WeaponTypeUnarmed` `0005240E` on the weapon tab. They apply to **every punch, either hand**; no way found to tie one to one arm. Gun bashes are not covered *(inferred)*.
+- **On-hit spell:** entry point 51 (Apply Combat Hit Spell), function 10, parameter type 5, data = a `SPEL`. Copy the spell header (`SPIT`) from Rusty Knuckles' `0014615A` and the effect entries from weapon enchantments: `EnchWeapModBleed` `0009733E` and `ench_mod_LegendaryWeapon_DamagePoison` `00085700` gave bleed and poison.
+- **Damage:** entry point 35, multiply value (1.25 used). **Armor penetration:** entry point 37, multiply value (0.75 used). Both seen working; amounts not measured.
 
 ## Adding a prompt to an object *(wiki "Perk Entry Point", not tried)*
 - The **Activate** entry point adds a choice beside the normal activation prompt (button label, optional **Replace Default**, script fragment given the target and the actor). It adds an interaction without editing the object's base record.
