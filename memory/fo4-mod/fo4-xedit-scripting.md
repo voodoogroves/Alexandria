@@ -62,6 +62,11 @@ Note `Target` is `1`, not `2`. Using `2` selects *Reference*.
 - In game it loaded as a light plugin; overrides of exterior and interior cells, new placed references and a `DLCNukaWorld.esm` master all worked. *(in game)*
 - Working script: `fo4-regalia-of-mystery/build/xedit/BuildRegalia.pas`.
 
+## Not tried by us *(xEdit source `73f919a`, read 2026-11-28; may be absent from 4.1.5f)*
+- Registered in the script host: `BeginUpdate` / `EndUpdate` (on an element), `GroupBySignature(file, sig)`, `MainRecordByEditorID(group, edid)`, `CompareExchangeFormID`.
+- The file menu's **Create SEQ file** writes `Data\Seq\<plugin>.seq`, listing the plugin's start-game-enabled quests (new ones, or ones that newly set the flag).
+- Renumbering FormIDs after the fact (compacting for a light plugin) should be assumed not to update IDs written into compiled scripts, SEQ files or voice file names. *(inferred)* Our scripts avoid it by numbering from `800` at creation.
+
 ## Known unknowns
 
 - FormIDs for other vanilla records (templates and so on) are not verified here; add them to a request file and run `Lookup.pas`.

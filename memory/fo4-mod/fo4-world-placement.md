@@ -7,6 +7,12 @@ verified: 2026-11-26
 ---
 Tags: *(in game)* seen by playing; *(plugin files)* read from saved plugins. Working script: `fo4-regalia-of-mystery/build/xedit/BuildWorld.pas`. Get coordinates with `player.getpos x`, `y`, `z`.
 
+## Precombines and previs *(wiki "Precombined References", read 2026-11-28)*
+- Precombines merge a cell's static geometry into combined meshes; previs is visibility data computed from them.
+- A plugin that changes a reference used in them disables **both** for that area (a performance cost). Newly added references are not affected, though previs treats them as dynamic objects.
+- Changing a mesh under an existing reference does not disable them by itself; editing any combined reference in that cell does.
+- Rebuilding them is a Creation Kit job (World and Visibility menus), neighbouring cells included. Only one set can apply to an area, so mods touching the same cells conflict.
+
 ## Adding references to a cell
 - Override the cell record (`wbCopyElementToFile(cell, file, False, True)`; its references are not copied), then `Add(cell, 'REFR' or 'ACHR', True)` and set `NAME`, `DATA` position and rotation. Worked in exterior and interior cells; scenery looked normal and the previs data matched vanilla. *(in game, plugin files)*
 - An exterior cell brings an override of the worldspace record. xEdit's copy drops `OFST`, `RNAM` and `CLSZ`; no problem seen. It is the `Fallout4.esm` version, so check what DLC and Creation Club files change in it (2026-11-26: only those blocks and an icon path). *(plugin files)*
