@@ -31,8 +31,8 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - MO2 mod layout, under `F4SE/Plugins/`: `AddictolCrashLogger.dll`, `AddictolCrashLogger.toml`, `msdia140.dll`, and `Fallout4.pdb` from the zip's `PDBs/<game version>/`. Automatic upload is off by default in the `.toml`.
 - Reports: `.../Documents/My Games/Fallout4/F4SE/crash-<date-time>.log` in the Proton prefix. `AddictolCrashLogger.log` only shows that it loaded.
 - Read the top first: exception line, then `POSSIBLE RELEVANT OBJECTS`, then `STACK`. Text in a pointer register means an out-of-range or overwritten reference.
-- It ran with the main Addictol also enabled; the logger alone is untested.
 - A test tool only: it does not make your mod depend on F4SE.
+- **Main Addictol 1.8.0 broke saving.** With it ticked, the game crashed intermittently with an access violation in `BGSSaveLoadFile::Write` (manual or exit save; nothing written). Unticked, with the logger and Address Library kept, saves worked, including after a reload. One evening's testing, game 1.11.240 under Proton; cause inferred. *(in game, 2026-11-27)* The crash logger runs without the main mod.
 
 ## Unmanaged mods
 
