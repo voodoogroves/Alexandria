@@ -24,4 +24,5 @@ Detail: `fo4-perks-and-damage`, `fo4-weapon-mods-and-names`, `fo4-guns-sound-and
 - A recipe ingredient should be a plain item: crafting from a wearable one crashed once (cause unproven) and crafting from a worn one left its look on the player.
 - An explosion's own `Stagger` at 0 damage did not affect bystanders; give it a conditional enchantment. See `fo4-guns-sound-and-impact`.
 - A crafted weapon with a legendary mod: remove the mod copy's `FeaturedItem` keyword, or its pop-up over the craft menu can crash the game.
+- Adding new references to a cell is safe for precombines and previs. Changing a reference already baked into them turns both off for that area. See `fo4-world-placement`. *(wiki)*
 - Treat record names from generated or brainstormed text as unverified until read in xEdit.

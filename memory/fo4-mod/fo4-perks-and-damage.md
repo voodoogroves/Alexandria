@@ -13,6 +13,9 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - It attaches through an **OMOD** property `Enchantments ADD <ENCH>`, on a mod in an Upgrade slot (`ap_melee_MeleeMod`). A weapon record's own `EITM`, and weapon-level `ActorValues` stats in the object template, did **not** apply anything. *(in game)*
 - Console check: `player.hasperk <ID>`. Note a perk added by the console (`player.addperk <ID>`) stays; the chain adds and removes it with the item.
 
+## Adding a prompt to an object *(wiki "Perk Entry Point", not tried)*
+- The **Activate** entry point adds a choice beside the normal activation prompt (button label, optional **Replace Default**, script fragment given the target and the actor). It adds an interaction without editing the object's base record.
+
 ## Perk entries that change damage
 
 - Entry point **Mod Target Damage Resistance**, function **Multiply Value** (or "Multiply 1 + Actor Value Mult" with an actor value): the target's resistance is multiplied. 0.70 ignores 30%, 0.0 ignores all. *(in game)*
