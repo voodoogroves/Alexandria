@@ -3,9 +3,9 @@ name: fo4-papyrus
 description: Papyrus scripting basics checked against the vanilla sources - where the sources and compiler are, class hierarchy, inventory and hit events, message boxes, differences from Skyrim. Read before writing any script.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-28
+verified: 2026-11-29
 ---
-Compiling works on the Deck (2026-11-28; setup and command in `fo4-deck-mo2-setup`); no script of ours has run in game yet. Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki.
+Compiling works on the Deck (setup and command in `fo4-deck-mo2-setup`) and our scripts run in game (2026-11-29). Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki; *(in game)* tested by playing. Working example: `fo4-pax` `papyrus/PAX/TorsoVolley.psc`.
 
 ## Tools on the Deck (2026-11-28)
 In the `Fallout 4` game folder, from the Creation Kit install:
@@ -26,6 +26,26 @@ In the `Fallout 4` game folder, from the Creation Kit install:
 - `Game.GetFormFromFile(formID, "File.esp")` looks up a form by the ID in that file. It takes a number, not an EditorID.
 - `Message.Show()` on a message-box `MESG` waits and returns the button index; it returns -1 if not a message box or on failure. Buttons can carry conditions *(wiki)*.
 - Terminal fragment scripts extend `Terminal` and run when a menu item is chosen *(wiki)*.
+
+## Quick spikes with no plugin *(in game)*
+A global function runs from the console: `cgf "NS:Script.Function" 60`. Put the loose `.pex` in an MO2 mod and tick it.
+
+## A script that runs while an item is worn *(in game)*
+- Chain: armor `EITM` -> `ENCH` -> `MGEF` with a `VMAD` -> script extending `ActiveMagicEffect`. The Medic Pump torso mod is the vanilla model (`MGEF` `001C67F4`, `ENCH` `0007C716`): copy its `DATA` and `ENIT`.
+- `VMAD` for one script, no properties: `<hhHH` 6, 2, 1, name length; the name; `<BH` 0, 0.
+- `OnEffectStart` / `OnEffectFinish` follow equip and unequip, from the Pip-Boy too. Check the target is the player. Look up forms there instead of using properties.
+- A save that already wears the item starts the new script only after a refit. *(inferred)*
+
+## Blocking, firing, sound *(in game)*
+- A script sees a block, in power armor too: poll `GetAnimationVariableBool("IsBlocking")` (0.1 s timer) and act on the change.
+- `Weapon.Fire(source, ammo)` takes **no** ammo from the player: remove it yourself.
+- A script-fired shot **does not spread**, whatever the aim model says. For a fan, fire one-pellet shots from several `XMarker` (`0000003B`) points, each turned at random. A copy of a weapon record can set damage and pellet count (double barrel: damage `<H` at `DNAM` 67, pellets at `FNAM` 28).
+- Shots from markers give **no XP**. One extra shot with the player as source was enough for a kill's full XP.
+- Melee bonuses carried into the shots (owner: normal for this game).
+- A Papyrus `Sound` is the sound descriptor (`SNDR`) itself; a `SOUN` marker is not found.
+
+## Speed *(in game)*
+Many native calls wait for a frame (`PlaceAtMe`, `MoveTo`, `SetAngle`, `Fire`; the wiki marks which do not). Eight shots done in a row took seconds. Make objects beforehand and start each action with `Utility.CallGlobalFunctionNoWait`: it then reads as one blast. A counted `Wait` loop runs far longer than its sum: time with `Utility.GetCurrentRealTime()`.
 
 ## Skyrim material
 Skyrim tutorials and AI-written code often use Skyrim idioms. Check every function and base class against the sources above, and treat F4SE functions as a separate dependency (the wiki lists them as "F4SE Member Functions").
