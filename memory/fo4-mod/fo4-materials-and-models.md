@@ -16,12 +16,16 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - **Reading the vanilla archives:** `baunpack` (fo76utils) lists and extracts materials and textures (`fo4-archives`).
 - **Loose files (MO2):** vanilla `Fallout4.ini` has `sResourceDataDirsFinal=STRINGS\`, which keeps loose textures and materials from loading. Put `[Archive] bInvalidateOlderFiles=1` and an empty `sResourceDataDirsFinal=` in the profile's `fallout4custom.ini` (the profile must use its own ini files: `LocalSettings=true`). For release, pack into a `.ba2` named after the plugin instead. *(loose files loaded in game with these settings)*
 
+- **Recolouring BC1/BC3 textures** per block, per mip, with plain Python works for weapons and clothing; blend and re-encode only edge blocks for smooth shapes.
+
 ## Armor Addon (ARMA) models
 
 - `MOD2` is the **Male** biped model and `MOD3` is the **Female** one (first person: `MOD4` male, `MOD5` female). The Gemini brainstorm and its script have these swapped.
 - Either model may be left out in the record definition; what a character of the other gender sees in that case is untested here.
 
 ## Biped slots (first-person flags)
+
+How clothing uses slots: `fo4-armor-and-clothing`. Slots in power armor: `fo4-power-armor`.
 
 `46` Headband, `47` Eyes, `48` Beard, `49` Mouth, `50` **Neck** (`0x00100000`), `51` **Ring** (`0x00200000`), `52` Scalp, `54` Unnamed. The Gemini brainstorm calls 52 the Ring slot; it is Scalp.
 
