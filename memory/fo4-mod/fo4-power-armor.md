@@ -1,9 +1,9 @@
 ---
 name: fo4-power-armor
-description: Power armor modding - the race and skeleton, extra wearables on a suit (ArmorTypePower), arm mod connect points, body slots in use, how backpack mods attach.
+description: Power armor modding - the race and skeleton, extra wearables on a suit (ArmorTypePower), arm mod connect points, body slots in use, how backpack mods attach, attach points, T-45 tiers and conflicts with popular mods.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-27
+verified: 2026-11-30
 ---
 Tags: *(in game)* tested by playing; *(read)* read from plugin or model files; *(inferred)* not tested. Source: PAX.
 
@@ -44,3 +44,8 @@ Most suit backpacks are **torso modifications**, which use no body slot. To stay
 - A piece of ours on slot 53 equipped and showed on the suit. *(in game)*
 - Each base game left arm mod model has parent points `p-Misc`, `p-Paint`, `p-Lining` and attaches by `C-LArmMod`; none has a forearm accessory point.
 - Reading and previewing these models: `scripts/nif/` in Rhodes.
+
+## Attach points, tiers and other mods *(plugins read 2026-11-29; none run)*
+- T-45 tiers A to F are mods in `ap_PowerArmor_Lining` with no model; the look comes from the `ap_PowerArmor_BodyMod` piece mod. Torso F needs Science 1 and Armorer 4.
+- More Power Armour Mods (6982) and PAMAP (4619) add slots by **overriding the base piece-model OMODs**, 24 records in common, so the last loaded wins. Combat Power Armor (7841) overrides nothing: its own armor and mods.
+- *(inferred)* Our own item with our own piece mod collides with neither, and gets neither's slots.

@@ -1,9 +1,9 @@
 ---
 name: fo4-papyrus
-description: Papyrus scripting basics checked against the vanilla sources - where the sources and compiler are, class hierarchy, inventory and hit events, message boxes, differences from Skyrim. Read before writing any script.
+description: Papyrus scripting basics checked against the vanilla sources - where the sources and compiler are, class hierarchy, inventory and hit events, message boxes, differences from Skyrim. Read before writing any script, holotape pickup unlocks.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 Compiling works on the Deck (setup and command in `fo4-deck-mo2-setup`) and our scripts run in game (2026-11-29). Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki; *(in game)* tested by playing. Working example: `fo4-pax` `papyrus/PAX/TorsoVolley.psc`.
 
@@ -49,3 +49,7 @@ Many native calls wait for a frame (`PlaceAtMe`, `MoveTo`, `SetAngle`, `Fire`; t
 
 ## Skyrim material
 Skyrim tutorials and AI-written code often use Skyrim idioms. Check every function and base class against the sources above, and treat F4SE functions as a separate dependency (the wiki lists them as "F4SE Member Functions").
+
+## A pickup that unlocks and removes itself *(in game, 2026-11-29)*
+- `ObjectReference` script on a `NOTE`: in `OnContainerChanged`, when the new container is the player, set the global, then `player.RemoveItem(Self, 1, true)`. Worked from the world and from a container. A tape lying in the world also offers **Play**, which does not pick it up.
+- Console test helpers as global functions (`cgf "NS:Script.Function"`) avoid looking up form IDs. Example: `fo4-pax` `papyrus/PAX/Discovery*.psc`.

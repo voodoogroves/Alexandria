@@ -1,9 +1,9 @@
 ---
 name: fo4-nif-models
-description: Writing or rebuilding FO4 .nif models with your own scripts (skinned armor pieces from vanilla shapes, junk merged into vanilla armor), and finding why a model crashes the game.
+description: Writing or rebuilding FO4 .nif models with your own scripts (skinned armor pieces from vanilla shapes, junk merged into vanilla armor), and finding why a model crashes the game, a power armor helmet as headgear with bolt-ons.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* from outside docs, not checked here. Game 1.11.240, model stream version 130. Writers: `fo4-pax` `models/`; the shared previewer: Rhodes `scripts/nif/nifpreview.py`.
 
@@ -55,3 +55,11 @@ Adding objects to a vanilla skinned armor piece, so they are part of it. Worked 
 ## Format reference
 
 - Field-by-field definitions of `.nif` blocks: `nif.xml` from the NifTools project (github.com/niftools/nifxml), which NifSkope reads. *(upstream)* Check it before working offsets out from bytes.
+
+## A power armor helmet worn by a person *(in game, 2026-11-29)*
+Writer: `fo4-pax` `models/writehat.py`; test records `build/test/build_hat.py`.
+- Base `pa_t45_helmet.nif` shifted (0, 3.67, -139.25) into head-model coordinates, same size for both sexes; every vertex on `Head_skin` with `basemalehead.nif`'s bone data. Records copied from the flight helmet; its slots `0x000F0003` hide hair; slot 54 leaves hair.
+- A see-through window can wear the flight helmet's glass effect shader. The male head is two meshes: face and `faceparts/maleheadrear.nif`.
+- Bolt-on props: static shapes written as `BSSubIndexTriShape` on the head bone, effect-shader glass and alpha copied; vertex colours dropped. A skinned prop can lose its own bones the same way.
+- A glowing bulb: our own effect shader, white utility texture, red base colour (casts no light).
+- `Shared\Black Flat.BGSM` renders **pale** under the sky; a black inline lighting shader with no specular showed no dark surface either (cause unknown).
