@@ -1,6 +1,6 @@
 ---
 name: fo4-armor-and-clothing
-description: Armor and clothing items - underarmor slots, ballistic weave, sneak effects, conditions on enchantment effects, neck items, glove and boot meshes, dress texture wrapping.
+description: Armor and clothing items - underarmor and biped slot use, ballistic weave, sneak effects, conditions on enchantment effects, neck items, glove and boot meshes, dress texture wrapping. Resist effects and stat buffs are in fo4-perks-and-damage.
 applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-24
@@ -27,14 +27,6 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the records. Source: th
 - Sneaking speed: `enchArmorStealthMoveMod` `00245BDE` (`Fortify Actor Speed Mult` 5, effect condition `IsSneaking`).
 - Chameleon (`001F4D16`) uses `Stealth Field` `000976E0` magnitude 20, conditions `IsMoving` and `IsSneaking`. Shadowed: `00183313`.
 - An enchantment's effects can carry conditions, so a second item can amplify through `WornHasKeyword`.
-
-## Stat buffs on equipped items *(Fallout4.esm records, counted 2026-11-28)*
-- Follow the vanilla `AbFortify...` effects: archetype **Peak Value Modifier** with the **Recover** flag. Of 73 effect entries of that archetype in constant-effect enchantments, 72 set Recover.
-- `Value Modifier` is also used there (30 of 39 entries set Recover). The wiki says a value modifier in an enchantment may need Recover to apply on equip at all ("maybe all"; not tried in game). *(wiki)*
-- "Add Perk" effects work without Recover (see `fo4-perks-and-damage`).
-
-## Resist effects *(xEdit)*
-`AbFortifyResistPoison` `0004D86B`, Energy `000559A4`, RadiationExpose `0004C47D`, RadiationIngest `0004A0C2`, Damage `0004A0AC`, Fire `0004D86E`, Cryo `0004D86D`, Electricity `0004D86F`. Damage types: `dtRadiationExposure` `00060A85`, `dtPoison` `00060A84`, `dtEnergy` `00060A81`.
 
 ## Recolouring clothing *(in game)*
 - To learn how a texture wraps, paint a UV test texture (a hue per tenth of the width, fading down the height) and photograph it on mannequins. Regalia's `build/art/make_dress.py --debug-uv` does this for the Sequin Dress.

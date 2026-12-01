@@ -1,6 +1,6 @@
 ---
 name: fo4-vanilla-records
-description: Verified vanilla FormIDs (sword, penetration chain, components, keywords) and test enemy stats.
+description: Verified vanilla FormIDs, mostly from the sword work (Chinese Officer Sword, armor penetration chain, components, keywords), and test enemy stats.
 applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-23

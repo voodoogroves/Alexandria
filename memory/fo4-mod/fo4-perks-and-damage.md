@@ -1,6 +1,6 @@
 ---
 name: fo4-perks-and-damage
-description: Perks from equipped items with no script, perk entry points, armor penetration chains, damage resistance formula.
+description: Perks from equipped items with no script, perk entry points, resist effects (poison, fire, radiation, energy) and stat buffs on worn items, persuade and intimidate, armor penetration chains, damage resistance formula.
 applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-29
@@ -53,3 +53,14 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - Examples from the page: damage equal to DR gives about a 50% reduction (10/10, 50/50, 100/100 all about 5/25/50).
 - Armor penetration is reported as a multiplier on the target's DR (e.g. Rifleman rank 5 x 0.7), which matches the perk entry we decoded (`Multiply 1 + Actor Value Mult`). Critical hits ignore armor (the one line read verbatim). Energy resistance is reported as bugged / not reduced in Fallout 4.
 - **Predictions at 32 damage vs DR 40** (from the reported formula): plain about 14.7 per hit; DR x0.7 (stat 30) about 16.8 (+14%); DR 0 (stat 100) about 31.7 (x2.15). For DR 85 the full-penetration ratio is about x2.8.
+
+## Stat buffs on equipped items *(Fallout4.esm records, counted 2026-11-28)*
+- Follow the vanilla `AbFortify...` effects: archetype **Peak Value Modifier** with the **Recover** flag. Of 73 effect entries of that archetype in constant-effect enchantments, 72 set Recover.
+- `Value Modifier` is also used there (30 of 39 entries set Recover). The wiki says a value modifier in an enchantment may need Recover to apply on equip at all ("maybe all"; not tried in game). *(wiki)*
+- "Add Perk" effects work without Recover (see above).
+
+## Resist effects *(xEdit)*
+`AbFortifyResistPoison` `0004D86B`, Energy `000559A4`, RadiationExpose `0004C47D`, RadiationIngest `0004A0C2`, Damage `0004A0AC`, Fire `0004D86E`, Cryo `0004D86D`, Electricity `0004D86F`. Damage types: `dtRadiationExposure` `00060A85`, `dtPoison` `00060A84`, `dtEnergy` `00060A81`.
+
+## Persuade and intimidate *(xEdit)*
+`Mod Charisma Challenge Chance` Add Value is persuade (Black Widow, Lady Killer: +10/+20/+30). `Mod Player Intimidation` exists but no vanilla perk uses it.

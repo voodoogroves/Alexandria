@@ -1,6 +1,6 @@
 ---
 name: fo4-recipes-and-gates
-description: Crafting recipes and gating - station and category, HasPerk locks, vanilla gate conditions, Automatron robot unlock globals, two visible prerequisites, a book that grants a perk, unique and broken items.
+description: Crafting recipes and gating - station and category, HasPerk locks, hiding recipes until unlocked (global, quest stage, item count), vanilla gate conditions, Automatron robot unlock globals, two visible prerequisites, a book that grants a perk, unique and broken items.
 applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-29
@@ -9,7 +9,7 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the records. Source: th
 
 ## Recipes (`COBJ`)
 - All 20 vanilla recipes that create a weapon item (mines and grenades) use the Chemistry Station: `WorkbenchChemlab` `00102158`, category `RecipeUtility` `0006980C`. *(xEdit)*
-- A `HasPerk` condition shows the recipe **greyed**, not hidden. *(in game)* A failed `GetItemCount` condition **hides** the recipe. *(in game, 2026-11-28)* Other conditions (a quest stage) are untested.
+- A `HasPerk` condition shows the recipe **greyed**, not hidden. *(in game)* A failed `GetItemCount` condition **hides** the recipe. *(in game, 2026-11-28)* A failed `GetGlobalValue` or `GetStageDone` condition also **hides** our recipe, and the recipe appears once unlocked (global unlock kept after save and reload). *(in game, 2026-11-29)*
 - The craft screen lists **only two** perk prerequisites; a third is enforced but invisible. *(in game)*
 - A recipe condition can see possession (`GetItemCount`) but, as far as we know, not stored gear or whether a holotape was played. *(inferred)* A held perk cannot be stashed, so gate on a perk.
 
@@ -29,7 +29,7 @@ Recipes using each, in `Fallout4.esm` / `DLCRobot` / `DLCCoast` / `DLCNukaWorld`
 - Quest `DLC01BotModQuest` `0100416C`, script `DLC01:DLC01BotModQuestScript`, watches the player's inventory: 23 trigger `MISC` items (`miscmod_DLC01Bot_...`), each tied to a global and a message. `DLC01AllowRobotModUnlocksGlobal` (default 0) is also used by it; effect not read.
 - `DLC01MQ05` fragments reference the unlock globals and `DLC01BotModUnlockAllMessage`: finishing the questline unlocks all (owner has seen this in game; the stage is not identified).
 - Examples: `co_DLC01Bot_Arm_Assaultron_Global`, `..._Arm_Sentry_Global`, `..._Arm_RoboBrain_Global`, `..._Hand_LightningGun_Global`; per family also `Head`, `Torso`, `Legs`, and `Torso_..._Armor_{Wasteland,Construction}`. Not every global has recipes: check before using one.
-- *(inferred)* Our recipe can test the same global with no script, needing `DLCRobot.esm` as a master. That a failed global condition hides **our** recipe is not yet tested.
+- *(inferred)* Our recipe can test the same global with no script, needing `DLCRobot.esm` as a master. A failed condition on a global of ours hides the recipe *(in game, 2026-11-29)*; the vanilla robot globals were not tried.
 
 ## A book that grants a perk, with no script *(in game)*
 - `BOOK` with the `DNAM` flag **Add Perk** and **Teaches** = the perk. The perk stays after the book is stashed. The magazines' `CA_SkillMagazineScript` is not needed.

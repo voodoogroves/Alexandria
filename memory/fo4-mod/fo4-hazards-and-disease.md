@@ -1,6 +1,6 @@
 ---
 name: fo4-hazards-and-disease
-description: Poison gas immunity, disease resistance (none exists), Survival disease risk and herbals, persuade perk entry points.
+description: Poison gas immunity (the Hazmat Suit perk), disease resistance (none exists), Survival disease risk and herbals.
 applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-24
@@ -24,6 +24,3 @@ To copy the immunity, copy entry (1) only into your own perk. Test sites: Halluc
 - Check in game, in game: `player.hasmagiceffect 00249F9A` (and `9B`, `9C`) *(command unverified)*.
 
 **How it was read:** `esmdump` and `scripts/fo76utils/esmrec.py` for records; the script's variable defaults from the compiled `.pex` (little-endian; string table then variable entries); the quest's properties by parsing its `VMAD` blob. The `VMAD` parser was a throwaway and was not kept.
-
-## Persuade and intimidate *(xEdit)*
-`Mod Charisma Challenge Chance` Add Value is persuade (Black Widow, Lady Killer: +10/+20/+30). `Mod Player Intimidation` exists but no vanilla perk uses it.
