@@ -3,7 +3,7 @@ name: fo4-papyrus
 description: Papyrus scripting basics checked against the vanilla sources - where the sources and compiler are, class hierarchy, inventory and hit events, message boxes, differences from Skyrim. Read before writing any script, holotape pickup unlocks.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-30
+verified: 2026-12-01
 ---
 Compiling works on the Deck (setup and command in `fo4-deck-mo2-setup`) and our scripts run in game (2026-11-29). Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki; *(in game)* tested by playing. Working example: `fo4-pax` `papyrus/PAX/TorsoVolley.psc`.
 
@@ -53,3 +53,9 @@ Skyrim tutorials and AI-written code often use Skyrim idioms. Check every functi
 ## A pickup that unlocks and removes itself *(in game, 2026-11-29)*
 - `ObjectReference` script on a `NOTE`: in `OnContainerChanged`, when the new container is the player, set the global, then `player.RemoveItem(Self, 1, true)`. Worked from the world and from a container. A tape lying in the world also offers **Play**, which does not pick it up.
 - Console test helpers as global functions (`cgf "NS:Script.Function"`) avoid looking up form IDs. Example: `fo4-pax` `papyrus/PAX/Discovery*.psc`.
+
+## A set bonus and a disguise from worn pieces *(in game, 2026-12-01)*
+- Every piece's constant enchantment carries a **script effect** (an `MGEF` with the script attached and the Medic Pump effect's `DATA`, as the torso volley does); `OnEffectStart` and `OnEffectFinish` run when the piece is worn and taken off. Each adds or subtracts one in a **global** (`GLOB`: `EDID`, `FNAM` `f`, `FLTV`); at the full count the script gives the player an **ability** (a `SPEL` copying `AbPerkNightPerson`'s settings, with a script effect) with `AddSpell`, below it `RemoveSpell`. All six Super T45 pieces worn: the disguise ran. *(in game; taking one piece off, and leaving the suit, were not reported)*
+- Our own records from a script: `Game.GetFormFromFile(0x000008EE, "PAX.esp")` with the file-local ID (below `0x1000` for a light plugin). A start event is clamped to the set size so a stray one cannot stick the count.
+- The disguise script (`fo4-pax` `papyrus/PAX/SuperDisguise.psc`): joins `SuperMutantFaction` out of combat; the first hit by the player or a companion on a mutant or hound blows the cover; it returns after 20 quiet seconds; its `Debug.Notification` lines are test notices.
+- Keep the test mod's scripts of the same name unticked beside the real plugin.

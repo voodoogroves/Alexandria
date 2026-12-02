@@ -3,7 +3,7 @@ name: fo4-gotchas-records
 description: Engine behaviour that looks like it should work and does not. Read before designing records.
 applies-to: [fo4-mod]
 kind: gotcha
-verified: 2026-11-29
+verified: 2026-12-01
 ---
 
 # Record gotchas
@@ -27,3 +27,4 @@ Detail: `fo4-perks-and-damage`, `fo4-weapon-mods-and-names`, `fo4-guns-sound-and
 - A crafted weapon with a legendary mod: remove the mod copy's `FeaturedItem` keyword, or its pop-up over the craft menu can crash the game.
 - Adding new references to a cell is safe for precombines and previs. Changing a reference already baked into them turns both off for that area. See `fo4-world-placement`. *(wiki)*
 - Treat record names from generated or brainstormed text as unverified until read in xEdit.
+- A vanilla armor piece has several default combinations (`OBTS`) with localized names: keep the first, replace its model mod's FormID, drop the rest. See `fo4-super-t45`.

@@ -3,7 +3,7 @@ name: fo4-nif-models
 description: Writing or rebuilding FO4 .nif models with your own scripts (skinned armor pieces from vanilla shapes, junk merged into vanilla armor), and finding why a model crashes the game, a power armor helmet as headgear with bolt-ons.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-30
+verified: 2026-12-01
 ---
 Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* from outside docs, not checked here. Game 1.11.240, model stream version 130. Writers: `fo4-pax` `models/`; the shared previewer: Rhodes `scripts/nif/nifpreview.py`.
 
@@ -63,3 +63,15 @@ Writer: `fo4-pax` `models/writehat.py`; test records `build/test/build_hat.py`.
 - Bolt-on props: static shapes written as `BSSubIndexTriShape` on the head bone, effect-shader glass and alpha copied; vertex colours dropped. A skinned prop can lose its own bones the same way.
 - A glowing bulb: our own effect shader, white utility texture, red base colour (casts no light).
 - `Shared\Black Flat.BGSM` renders **pale** under the sky; a black inline lighting shader with no specular showed no dark surface either (cause unknown).
+
+## Cutting and borrowing in a vanilla piece *(PAX Super T45, in game, 2026-12-01)*
+Writer: `fo4-pax` `models/writesuper.py`. The set is in `fo4-super-t45`.
+- **Material swap by name:** change the material name in the model's string table; the blocks stay byte for byte. A piece can name two materials (the T-45 helmet does): map every one.
+- **Removing triangles from a vanilla shape** (`BSSubIndexTriShape`): triangle count at block offset `NODE_HEAD+36` (u32), vertex count at `+40` (u16), data size at `+42` (u32, vertices plus triangles), vertices from `+46` (stride is the layout word's low nibble x 4), then the triangles (3 x u16), then the segment data. The vanilla arms and helmet have a header (triangles, segments, segments) and one entry per segment (start, count, parent -1, 0) with **all triangles in the last segment**; rewrite the header and the last count. Leave the vertices. Read back: vertices equal, new triangles a subset. *(in game)*
+- **Slicing a mesh at a plane:** split the triangles that cross it and blend position, texture and directions, so the edge is straight and closed. Dropping whole triangles gives a jagged edge (fine for cloth).
+- **Borrowing a shape from another model:** express it in the donor bone's frame (a bone's local x runs along it), stretch to the target bone's length and girth, then push each point out of the target's outline (measured per angle, 48 steps, with the neighbours +-2 and +-2 units along). **Cut the triangles finer first (x16):** a big triangle sags between its pushed-out corners and shows the armor or whatever lies under it. Cache the outline per quarter unit: measuring it for every point took minutes, then 3 seconds. *(in game)*
+- Measure it: sample points across the cloth and count those inside the armor's outline (3.8% became 0).
+- **Thin parts do not survive** a vertex-by-vertex fit: rope loops and vines twist and poke out. Keep the cloth, leave the strings. A backing sheet that copies the nearest vertex's texture coordinates smears; a flat sheet shows as a flat patch. *(in game)*
+- **Gaps are not holes:** two overlapping closed plates leave see-through gaps no boundary-edge search finds. Project the assembled model from several directions and look for enclosed uncovered pixels. Close them with a dome built from rays from inside the bowl (slots filled from their neighbours, pulled in 1.0), and small real holes with a fan patch set behind the plate, both in the armor's own metal. *(in game)*
+- **Seating a part into a shoulder:** remove the vanilla triangles under the part's footprint and above its inner surface, then whole leftover groups of the pad (keep a solid disc); remove nothing the part only touches. **Fixes that cut by touch took the wrong things** (the cowl lost its chin and cheeks); change one thing at a time.
+- **The winding check:** triangles facing their own normals at least 60% for cloth with rope bands (the source itself is not 90%); a flipped part would be far lower.

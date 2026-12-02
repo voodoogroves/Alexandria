@@ -3,7 +3,7 @@ name: fo4-testing
 description: In-game testing on the Deck - Test profile, console commands, measuring damage, crash logs, unmanaged mods.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-27
+verified: 2026-12-01
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -54,3 +54,9 @@ cp -r Default Test
 - Kept enabled: `cheatterminal.esp` (needs only `Fallout4.esm`) for god mode, spawning items and moving around during tests.
 - `LocalSaves=true` keeps test saves out of the normal profile. In MO2 pick **Test** from the profile dropdown; answer No if asked to transfer saves.
 - Game launch with this profile: works (2026-11-23). The prologue autosaves landed in `profiles/Test/saves`, so local saves are working. Confirmed in game: the cheat terminal holotape is there and the third-party mods are gone.
+
+## Looking and measuring (PAX Super T45, 2026-12-01)
+- `tfc 1` frees the camera and freezes the world: look round a block or a pose. `set gamehour to 12` makes it day. `player.additem <id> <n>` spawns the parts of a recipe (IDs in `fo4-super-t45`).
+- A model change reaches pieces already crafted when the mod is reinstalled; build, then install with the **game closed** (the install script refuses while it runs).
+- Shield and blast numbers: a throwaway test plugin whose helper `cgf "PAX:SuperTest.Blast"` fires a grenade explosion after 5 seconds and shows the health lost (hold block through the fuse; god mode off, Normal difficulty). Throwing a frag grenade (`000EEBED`) by hand is too hard to time. One frag at base damage 150 cost 53 health with no shield and 57 in the full Super T45 set; 0 with the shield blocking (the armor soaks about 93 after the shield's factors cut 150 to about 60). The helper's box says "Shield OFF" because it looks for the test perk. *(in game)*
+- Screenshots: the owner sends them from the Deck; the Power Armor menu hides the shoulder, so ask for a clear shot from the front (no menu, `tfc 1`).
