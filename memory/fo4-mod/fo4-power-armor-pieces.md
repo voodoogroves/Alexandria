@@ -3,7 +3,7 @@ name: fo4-power-armor-pieces
 description: Making your own power armor pieces with built-on junk or weapons - the records, which bone each part follows, placement landmarks, first-person arm models, and the working order. Read before designing another suit.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-29
+verified: 2026-12-01
 ---
 Tags: *(in game)* tested by playing; *(read)* seen in the files; *(inferred)* not tested. Source: PAX, the **Raider** suit only. Methods carry to other suits; **numbers do not**.
 
@@ -70,3 +70,6 @@ Each added object rides one bone (method: `fo4-nif-models`). Bone names are in t
 `writeleg.py` writes every piece (`--piece`); `placeharness.py`, `placeblade.py`, `placeram.py`, `placerack.py`, `placehelm.py`, `placeextras.py` position the parts and **hold Raider measurements** as constants; `nifpreview.py` lists and renders models. A new suit needs its own placement numbers.
 
 Model builds: one at a time under `ulimit -v`. `placeharness.fit` finely subdivides anything given its two sign colour numbers (1, 7); using one for another item made builds run for an hour.
+
+## A second suit: the T-45 *(2026-12-01)*
+The T-45 set (six pieces, a disguise) is in `fo4-super-t45`: records for a set made from vanilla pieces, borrowing shapes from other models, the green palette. Model techniques: `fo4-nif-models`; counting worn pieces: `fo4-papyrus`.
