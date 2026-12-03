@@ -7,7 +7,7 @@ verified: 2026-12-02
 ---
 Text only: no mesh or texture is ever committed (Rhodes `docs/decisions.md`, 2026-11-24). Paths are inside the game's BA2 archives; extract with `baunpack`, each archive into its own empty folder (`fo4-archives`). Part numbers are the loose shapes in the extracted file, counted in file order. **Add a row when a part is reused or measured; say how it is known.** Tags: *(in game)*, *(read)* seen in the files, *(inferred)*.
 
-Seeded from the Assault build (Rhodes `scratch/fo4-assault/handoff.md`, 2026-12-02). **PAX parts (claws, shields, rack, helmet bolt-ons) are not indexed yet**; take them from `fo4-pax` `models/` and `fo4-power-armor-pieces`.
+Seeded from the Assault build (Rhodes `scratch/fo4-assault/handoff.md`, 2026-12-02). How the parts were fitted: `fo4-fitting-to-the-player`; the records: `fo4-armor-records-from-scratch`. **PAX parts (claws, shields, rack, helmet bolt-ons) are not indexed yet**; take them from `fo4-pax` `models/` and `fo4-power-armor-pieces`.
 
 ## Robot frame (Automatron) *(read)*
 Archive `DLCRobot - Main.ba2`, `meshes/actors/dlc01/robot/parts/assaultron/assaultronconstruction<part>armor_<NN>.nif`. One material: `ConstructionRobotKit.BGSM`, DLCRobot textures. Used by: Assault.
@@ -44,5 +44,5 @@ Path `armor/combatarmor/`: `f_arm_mid_l/r`, `f_leg_mid_l/r`, `f_torso_mid` (lite
 | Recolour a BC1 texture | recolour both endpoints of every block, all mips, keep the block mode | see `fo4-materials-and-models` | *(in game)* |
 | Recolour a combat-armor part | the diffuse is a grey mask; grey picks a column of a 128 x 64 palette. Write your own palette and material (`.bgsm`) naming it | Assault `makeshadow.py` | *(in game)* |
 | Tell plates from straps | by grey: hard plates 55 to 125, straps and vest 165 to 205, buckles 241, pouches under 35. Straps and vest share about 180, so a palette cannot split them: use two shapes and two materials | `makeshadow.py` | *(read)*; split *(in game)* |
-| Dirty metal from a mask | give the strap band (150 to 245) its own ramp, dull to bright, so wear shows as dirt | `makeshadow.py` `STRAP_*` | *(not yet seen)* |
+| Dirty metal from a mask | give the yellow ramp rust stops (dark brown, orange rust, ochre, mustard, yellow) and a small wobble by grey, so the mask's wear shows as oxidation | `makeshadow.py` `RAMP`, `WOBBLE`, `STRAP_*` | *(in game)* |
 | Generated bolts, straps, links | reuse the model's own shader and texture, anchored at a spot near the part, flat projection about 0.004 texture units per unit | see `fo4-nif-models` | *(in game)* |

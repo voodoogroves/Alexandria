@@ -3,7 +3,7 @@ name: fo4-gotchas-build
 description: Rules for building FO4 plugins and models on the Deck without losing rounds. Read before writing or running a build script.
 applies-to: [fo4-mod]
 kind: gotcha
-verified: 2026-11-27
+verified: 2026-12-02
 ---
 
 # Build gotchas (xEdit 4.1.5f, own model scripts, MO2, Steam Deck)
@@ -21,6 +21,12 @@ Detail: `fo4-xedit-scripting`, `fo4-deck-workflow`.
 ## Own models (`fo4-nif-models`)
 - Rebuilding a model's string table: rewrite every string index. A lighting shader has two (material and root material). Miss one and the game crashes at random.
 - A model crashes the game: get a crash log (`fo4-testing`) before swapping parts.
+
+## Worn armor fitted from other parts (`fo4-fitting-to-the-player`)
+- A fit can fold triangles, and a folded triangle is a hole (the game draws one side). Turn any triangle whose winding disagrees with its normals.
+- A model with two shapes (a decal first) has two skin instances: take the shape's own, not the first one's, or its vertices point at the wrong bones (black spikes).
+- A flat polygon with few corners cuts through a bulge between them: cut it finer and fit every point to the suit's real surface, not to an oval.
+- Check fit by measuring against the suit mesh, not by eye.
 
 ## Running
 - MO2 must be closed before `ModOrganizer.ini` is edited, or it writes the old value back. Check from the host (see `fo4-deck-workflow`) and wait to be told, then have the person check **Applying script "<name>"**.

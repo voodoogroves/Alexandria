@@ -5,6 +5,8 @@ applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-11-24
 ---
+Writing worn-armor records from scratch (ARMO, ARMA, slots, mod slots): `fo4-armor-records-from-scratch`.
+
 Tags: *(in game)* tested by playing; *(xEdit)* read from the records. Source: the Regalia Garb, Veil and Eye specs.
 
 ## Slots and mods

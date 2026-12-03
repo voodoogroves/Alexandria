@@ -1,11 +1,13 @@
 ---
 name: fo4-palette-and-glow
-description: Palette (colour remapping index) recolours, emissive glow and real lights. Unverified community research.
+description: Palette (colour remapping index) recolours, emissive glow and real lights - mostly unverified community research, plus what the Assault suit proved in game for combat armor (the palette's size, its grey bands, a new palette and material). Read before recolouring anything that uses a palette.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-24
+verified: 2026-12-02
 ---
-**Unverified:** community posts and wikis (mostly 2015 to 2019), nothing built or tested. For the material swap we did verify, see `fo4-materials-and-models`; a script can write a `.bgsm`, so no material editor is needed for that.
+**Proved in game on combat armor (Assault, 2026-12-02):** a new palette plus a copy of the vanilla `.bgsm` with its palette path replaced recolours the whole piece. The combat palette `CombatArmor_palette_d.dds` is **128 wide and 64 tall** (the DDS header stores height first: offset 12 is 64, offset 16 is 128), uncompressed B8G8R8A8 with a DX10 header and 8 mips; write every mip. The column is the diffuse grey: the grey bands of the parts are in `fo4-parts-index` (plates about 55 to 125, straps and the vest about 165 to 205, buckles 241, pouches under 35), so one palette can colour them separately; parts that share a grey (straps and the vest) need two shapes and two materials. A palette that fills every row the same worked, because the material reads one row. The palette's colour ramp decides how much of the mask's wear shows: a plain two-colour ramp looked flat, a ramp through brown, rust and ochre with a small wobble by grey looked weathered.
+
+**The rest is unverified:** community posts and wikis (mostly 2015 to 2019), nothing built or tested. For the material swap we did verify, see `fo4-materials-and-models`; a script can write a `.bgsm`, so no material editor is needed for that.
 
 Not every material is palette based (the Chinese Officer Sword is not): check the `.bgsm` for a greyscale texture first.
 

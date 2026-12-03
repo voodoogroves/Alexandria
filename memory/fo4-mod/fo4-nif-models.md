@@ -5,6 +5,8 @@ applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-12-01
 ---
+Fitting parts of another model onto the player as worn armor (container, bone maps, folds, true-surface fit): `fo4-fitting-to-the-player`.
+
 Tags: *(in game)* tested by playing; *(read)* seen in the files; *(upstream)* from outside docs, not checked here. Game 1.11.240, model stream version 130. Writers: `fo4-pax` `models/`; the shared previewer: Rhodes `scripts/nif/nifpreview.py`.
 
 ## String references: the random crash
