@@ -3,7 +3,7 @@ name: fo4-parts-index
 description: Index of the vanilla meshes and textures we reuse as parts (path, part numbers, size, role, grey bands, which mod uses them) and the recolour recipes behind them. Read before picking a vanilla shape to borrow, or before recolouring one.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 Text only: no mesh or texture is ever committed (Rhodes `docs/decisions.md`, 2026-11-24). Paths are inside the game's BA2 archives; extract with `baunpack`, each archive into its own empty folder (`fo4-archives`). Part numbers are the loose shapes in the extracted file, counted in file order. **Add a row when a part is reused or measured; say how it is known.** Tags: *(in game)*, *(read)* seen in the files, *(inferred)*.
 
@@ -21,6 +21,35 @@ Archive `DLCRobot - Main.ba2`, `meshes/actors/dlc01/robot/parts/assaultron/assau
 - Robot legs are reverse-jointed: stretched straight to fit a human, so pistons run vertical. *(read)*
 - Head frame (Hydraulic): rails 7.6 apart; a human head is about 13 wide, 21 tall, 12.6 deep. Widened 1.9 x wide, 0.9 x deep, 1.2 x tall. The red motor (part 1) and yellow tank (part 7, connector 11) go oval if stretched with it: scale those evenly (motor 1.45 x across, 0.9 x long; tank 1.3 x). *(read)*
 - Front unit parts 6 and 7 are two tilted bands that read as a ring; levelled they make a belt (`writeframe.py` `RING_HEIGHTS`). *(read)*
+
+## Assaultron plate armor (Automatron) *(read)*
+Same archive and folder as the frame. Mapping read from the `OMOD` records in `DLCRobot.esm` (`esmdump -i OMOD -edid`; names from `dlcrobot_en.strings`, which is in `DLCRobot - Main.ba2`). Files: `assaultronwasteland<slot>armor_<NN>.nif`, slots `front`, `rear`, `armleft`, `armright`, `leftleg`, `rightleg`, `waist`, `handleft`, `handright`, `head` (the head and hand files have no underscore before NN). **The number is the tier on every slot** (the OMOD EditorIDs say `Wasteland<NN>`). A tier a slot lacks has no mesh, so there are no gaps to find.
+
+| `_NN` | Tier | Slots that have it (variant name) |
+|---|---|---|
+| 01 | Primal | front, rear, arms, legs, waist (Mid), hands; head = **Hag Helm** |
+| 02 | Grim | arms, legs; head = **Succubus Helm** |
+| 03 | Cruel Spiked | front, rear, arms |
+| 04 | Wicked | front (spiked), rear (noxious), arms (noxious) |
+| 05 | Sinister | front, rear, arms, legs |
+| 06 | Savage | rear, arms, legs |
+| 07 | Brutal | rear (spiked), arms |
+| 08 | Barbaric | front (toxic), rear (serrated), arms (spiked) |
+| 09 | Merciless | front (serrated), rear (toxic), arms (toxic), legs (serrated) |
+| 10 | Warmonger | front (serrated), rear (toxic), arms (serrated), legs (serrated); head = **Gorgon Helm** (record `Wasteland05_Unstable`, Armorer 3, bonus head laser damage); the one hand pair is named "Sinister" |
+
+- The factory set is the **Assaultron Dominator's** own armor: `EncAssaultron03` ("Assaultron Dominator", the third tier after Assaultron `01` and Invader `02`; Gunner and Legendary variants exist) wears the base body parts plus front, rear, upper and lower leg, arm and head armor (`Bot_ModTorsoAssaultronFrontArmor` and the like, `000DE00C` to `000DE079` in `Fallout4.esm`). *(read)*
+- Factory (base) set is separate, in the same folder: `frontarmorassaultron`, `reararmorassaultron`, `armleft/rightassaultronarmor`, `legleft/rightarmorassaultronupper`, `headarmorpam` (Head Factory Armor), `headarmorassaultron` (Head Factory Hardened Armor). Storage plates: `assaultronsatchel…` and `front/rearsatchelarmorassaultron10` (Warmonger storage plates; Mid Factory Storage Armor).
+- Base robot: `dlc01_torsoassaultron`, `dlc01_legsassaultron`, `dlc01_arm<left|right>assaultron`, `headpam`. Helmets for people, not robots, are in `meshes/dlc01/armor/roboarmor/` (`roboarmorassaultronhelmet`, `…helmetf`, `assaultronhelmego`; not yet looked at).
+- Wiki resist per tier (Fallout Wiki "Automatron robot mods"): factory +4, Primal +5, Grim +6, Cruel +7, Wicked +8, Sinister +9, Savage +10, Brutal +11, Barbaric +12, Merciless +13, Warmonger +14; frames Actuated +16, Voltaic +20, Hydraulic +25. Armorer perk 1 (Wicked to Savage) rising to 4 (Warmonger). *(wiki, unchecked in game)*
+- Size (bind pose, game units; 2026-12-02, `nifpreview.py`): the Assaultron stands as tall as the player (feet to neck 114.4 against the female body's 114.2; arm span 73 against 75). The T-60 power armor torso is about 1.4 x wider, 1.65 x deeper and 1.4 x taller than the Assaultron's. Power armor pieces are in their own local space; the assembled frame was not measured.
+
+## Robot paint: how the Automatron workbench recolours *(read)*
+Mined 2026-12-03 from `DLCRobot.esm` (`MSWP` records) and the materials. **A color is one material-swap record** (`DLC01Robot_Base<Color>`, 18 of them: Unpainted, Black, White, GreenDk, GreenLt, GreenLtOlive, Red, Yellow, Orange, Pink, Brown, Grey, GreyDk, BlueDk, Blue, BlueLt, Aqua, Manilla; the wiki's names: Dark Green, Light Green, Olive Green, Dark Gray, Light Blue, Manila and so on). Each record holds pairs of `BNAM` (the part's own material, e.g. `actors/robot/assaultron/assaultrontorso.bgsm`) to `SNAM` (a **remap** material, e.g. `dlc01/actors/createabot/dlc01assaultrontorsoremap_base.bgsm`) for every robot part (Assaultron torso, arms, legs, head, claw and blade hands; Protectron, Mr. Handy, Robobrain, Sentry; the construction and wasteland kits), and one `CNAM` float: the **colour remapping index**.
+- Index per color: 0.25 Yellow, Orange, GreyDk, Manilla; 0.5 Brown, Grey, Blue, Aqua; 0.75 Black, Red, BlueLt; 0.84 BlueDk; 0.975 GreenDk; 0.98 Pink; 1.0 White, GreenLt, GreenLtOlive, Unpainted. Colors sharing an index differ in which remap material set the `SNAM`s name (several use the `_military` set for Protectron and Handy parts), so treat index and set together.
+- A remap material is a **grayscale-to-palette** material: the diffuse is a grey mask (`dlc01AssaultronTorso_d.dds`) and a gradient texture is the palette (`DLC01Assaultron_Lgrad.dds`); the index picks the row. Three Assaultron palettes: `remap` (`DLC01Assaultron_Lgrad`), `remap01` (`DLC01Assaultron01_Lgrad`) and `remapsp` (`DLC01AssaultronSpecial_Lgrad`, the Unpainted look). Same idea as the combat armor palette (`fo4-palette-and-glow`).
+- The vanilla Assaultron look (dark weathered metal) is the part's own material, not a remap. To offer colours on our Assaultron pieces without making materials: an OMOD that adds a **material swap** (`MSWP`) property with the game's own record, on a paint attach point; the MSWP's `BNAM` already names our models' materials (`AssaultronTorso`, `AssaultronArms`, `AssaultronLegs`). *(not yet built)*
+- **Nuka-World's Nukatron** is not a paint: separate part models (`meshes/actors/dlc04/nukatron/`: `torsonukatron`, `torsonira`, `legsnira`, `armleftnira`, `armrightnira`, hands, armor) with their own materials; no Nukatron `MSWP` exists. Mine those materials separately for the Nukatron colours.
 
 ## Combat armor, "sturdy" (`mid`) *(read)*
 Path `armor/combatarmor/`: `f_arm_mid_l/r`, `f_leg_mid_l/r`, `f_torso_mid` (lite = standard, heavy = heavy; male `m_`). Straps are separate loose parts. Used by: Assault.

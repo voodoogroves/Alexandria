@@ -3,7 +3,7 @@ name: fo4-gotchas-build
 description: Rules for building FO4 plugins and models on the Deck without losing rounds. Read before writing or running a build script.
 applies-to: [fo4-mod]
 kind: gotcha
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Build gotchas (xEdit 4.1.5f, own model scripts, MO2, Steam Deck)
@@ -27,6 +27,9 @@ Detail: `fo4-xedit-scripting`, `fo4-deck-workflow`.
 - A model with two shapes (a decal first) has two skin instances: take the shape's own, not the first one's, or its vertices point at the wrong bones (black spikes).
 - A flat polygon with few corners cuts through a bulge between them: cut it finer and fit every point to the suit's real surface, not to an oval.
 - Check fit by measuring against the suit mesh, not by eye.
+- A rigid part skinned to a **twist bone** (`UpperTwist1/2`, `ForeArm2/3`) is flung round the limb's axis when the limb rolls: put rigid parts on the swing bone. A housing on the chest is left behind when the collarbone swings and one on the collarbone tears off the torso: blend by distance. See `fo4-fitting-to-the-player`.
+- A model's bone origins are in its skin data (`-R^T T / s` of each bone's skin-to-bone transform); a bone's parent is in `skeleton.nif`, not in the outfit model.
+- Never let a build script wipe the whole extracted folder: it also holds study meshes. Clean only what the script recreates.
 
 ## Running
 - MO2 must be closed before `ModOrganizer.ini` is edited, or it writes the old value back. Check from the host (see `fo4-deck-workflow`) and wait to be told, then have the person check **Applying script "<name>"**.
