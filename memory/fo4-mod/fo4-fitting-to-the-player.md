@@ -62,3 +62,11 @@ Source: Rhodes `scratch/fo4-assault/` (`hydraplace.py`, `writehydra.py`). The Au
 - **Measure, then look.** The black diamond, the swivel and the feet were each found by measuring against the suit mesh and the source model, not by guessing from pictures. Offline renders show shape only, no textures.
 - Build variants with one change switched off and compare the vertices to learn which change did what.
 - One change per round, and say which file changed; the game must be closed to install (the install script refuses while `Fallout4.exe` runs).
+
+## Working the fit with the owner (Super T45, 2026-12-01 to 2026-12-02)
+- **Borrow the game's own shapes** (super mutant cloth, the Far Harbor cowl) before generating geometry. Generated cloth strips and backing sheets looked weak or smeared; the borrowed cloth "read very well" because the parts were real game parts.
+- **One change per round.** A cleanup that fixed three small flaws at once cut the fur beside the face and made the cowl worse. Keep a switch (`HELM_CLEANUP = False`) rather than a deletion, commit every state, and name the commit when asked to go back to "the best it looked so far"; it then rebuilds to the same file size.
+- **Small flaws ("a tiny gap", "a bit of") are often better left than fixed broadly.** Say what a fix will cost before doing it.
+- **Reading their placement notes from in-game screenshots:** spatial words are physical ("put a pillow under it" meant lower down the shoulder, toward the ground, not behind the item); "right" depends on the camera, so say how it was read; the green crosshair can be where they want the thing. Junk may slump and tilt and sit off right angles; it should rest on something, look attached, and be readable through any cage.
+- **Render a close view of the built model and look at it before installing**: several faults (an item stretched, or pushed out of its cage) showed only there.
+- The Power Armor menu hides the shoulder: ask for a clear shot (no menu).

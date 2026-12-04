@@ -3,7 +3,7 @@ name: fo4-testing
 description: In-game testing on the Deck - Test profile, console commands, measuring damage, crash logs, unmanaged mods.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-01
+verified: 2026-12-03
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -60,3 +60,8 @@ cp -r Default Test
 - A model change reaches pieces already crafted when the mod is reinstalled; build, then install with the **game closed** (the install script refuses while it runs).
 - Shield and blast numbers: a throwaway test plugin whose helper `cgf "PAX:SuperTest.Blast"` fires a grenade explosion after 5 seconds and shows the health lost (hold block through the fuse; god mode off, Normal difficulty). Throwing a frag grenade (`000EEBED`) by hand is too hard to time. One frag at base damage 150 cost 53 health with no shield and 57 in the full Super T45 set; 0 with the shield blocking (the armor soaks about 93 after the shield's factors cut 150 to about 60). The helper's box says "Shield OFF" because it looks for the test perk. *(in game)*
 - Screenshots: the owner sends them from the Deck; the Power Armor menu hides the shoulder, so ask for a clear shot from the front (no menu, `tfc 1`).
+
+## Console and test rhythm (PAX and Assault builds, 2026-11-29 to 2026-12-03)
+- **The console shows only about 6 to 8 lines.** `help "text" 4 ARMO` lists every record by name, playable or not, so leftover test records make the list unusable. Keep a mod's record count small, give each item one family prefix (e.g. `Assault Frame - <Type>`), retire experiments out of the plugin instead of leaving them non-playable, and give exact search strings in a fenced block.
+- **A/B pairs settle feel questions in one trip.** Build two items that share a model and differ in one number, named TEST A and TEST B; the owner picks in one visit; remove the loser. The shoulder skinning was settled this way after several blind rounds (see `fo4-fitting-to-the-player`).
+- **Each round costs a trip into the game**, so batch: one install, one test card (what to look for, console strings in one fenced block, one question to answer).

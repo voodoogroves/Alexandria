@@ -3,7 +3,7 @@ name: fo4-deck-workflow
 description: The round-by-round build and lookup loop with MO2 - running scripts, editing MO2 ini, saving plugins, adding loose-file mods.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-25
+verified: 2026-12-03
 ---
 Generic tools live in Rhodes `scripts/xedit/`; a project's build scripts live in its repo.
 
@@ -51,3 +51,19 @@ How a build or lookup round runs on the Deck, so each round costs the person as 
 - Never put a generated file under a vanilla path; use your own folder name so nothing vanilla is overwritten.
 - Art derived from Bethesda's textures stays out of the (public) repos; commit the script that makes it. Every repo has a `.gitignore` for assets (Creation Kit licence: modding use only; a public repo allows broader use; see Rhodes `docs/decisions.md`, 2026-11-24).
 - **Sequence mistake to avoid (2026-11-24):** if Claude has to re-point the BUILD entry, it needs MO2 closed first; running the BUILD entry before the re-point runs the *previous* script (it produced a mislabeled duplicate plugin once). Claude says "do not run it until I tell you it is re-pointed".
+
+## Builds and installs on the Deck (2026-11-27 to 2026-12-03)
+- **Use `Rhodes/scripts/run-build.sh` for any model build** (see "When to use run-build.sh" below).
+- **Run Python model builds one at a time**, under `ulimit -v` and `timeout` (the script does both). On 2026-11-29 four parallel builds with a looping bug used up memory, `earlyoom` stopped them, and the owner waited about 90 minutes without word.
+- **Look at a long build after a few minutes and tell the owner**; do not wait for the notification. A stuck build is the worst use of their time.
+- **Never replace mod files while `Fallout4.exe` runs.** Check from the host first (the owner may have relaunched). If it runs, start a background command that waits for it to exit, backs up the installed mod, installs, and verifies with `cmp`. A stale file does not vanish unless the installer cleans. The owner's cue: "game is closed, go ahead and install".
+- **Do not put "restart the Deck" in routine test steps**: it is very slow. Closing the browser and reopening only the game is enough. Check low memory yourself (`free -m` through `flatpak-spawn --host`) and suggest a restart only when swap is nearly full or `earlyoom` shows in the journal.
+- Pictures meant for the owner to look at go in a named folder under `~/Downloads`, not the scratchpad.
+
+### When to use run-build.sh (added 2026-12-03)
+`run-build.sh [-n name] [-t secs] [-m MB] -- command...` (Rhodes `scripts/`): one build at a time (lock), memory cap (default 8192 MB), timeout (default 1800 s), a log in `~/.cache/run-build/`, a short heartbeat line each minute (elapsed, free memory, last log line, `QUIET Nm` when the log stops growing), and a last line `BUILD OK` / `FAILED` / `TIMED OUT` / `REFUSED`. Tested 2026-12-03: success, timeout, memory cap, refusal while another runs, plain failure.
+- **Use it for** a model build or any command that can loop, grow in memory or run past a few minutes (`writeframe.py`, `writehydra.py`, a whole-set build).
+- **Do not use it for** quick commands (a `sed`, a `cmp`), installs (they refuse while `Fallout4.exe` runs), xEdit and MO2 runs (they run in Proton, not here), or anything interactive.
+- **How:** start it in the background (so the owner can talk meanwhile), then check the heartbeat after about 3 minutes and tell the owner where it is. `QUIET` for 3 minutes or more means look at the log. Raise `-t` or `-m` for a build known to need more; say so.
+- **If it says REFUSED**, another build is running: read the pid and log named in the line; never start a second one, and never delete the lock to get around it.
+- The cap is virtual memory (`ulimit -v`), so a python build that maps a lot may need `-m 12000`; a `MemoryError` line in the log with the cap named means raise it, not that the build is broken.
