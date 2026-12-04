@@ -3,7 +3,7 @@ name: fo4-parts-index
 description: Index of the vanilla meshes and textures we reuse as parts (path, part numbers, size, role, grey bands, which mod uses them) and the recolour recipes behind them. Read before picking a vanilla shape to borrow, or before recolouring one.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-03
+verified: 2026-12-04
 ---
 Text only: no mesh or texture is ever committed (Rhodes `docs/decisions.md`, 2026-11-24). Paths are inside the game's BA2 archives; extract with `baunpack`, each archive into its own empty folder (`fo4-archives`). Part numbers are the loose shapes in the extracted file, counted in file order. **Add a row when a part is reused or measured; say how it is known.** Tags: *(in game)*, *(read)* seen in the files, *(inferred)*.
 
@@ -39,6 +39,21 @@ Same archive and folder as the frame. Mapping read from the `OMOD` records in `D
 | 10 | Warmonger | front (serrated), rear (toxic), arms (serrated), legs (serrated); head = **Gorgon Helm** (record `Wasteland05_Unstable`, Armorer 3, bonus head laser damage); the one hand pair is named "Sinister" |
 
 - The factory set is the **Assaultron Dominator's** own armor: `EncAssaultron03` ("Assaultron Dominator", the third tier after Assaultron `01` and Invader `02`; Gunner and Legendary variants exist) wears the base body parts plus front, rear, upper and lower leg, arm and head armor (`Bot_ModTorsoAssaultronFrontArmor` and the like, `000DE00C` to `000DE079` in `Fallout4.esm`). *(read)*
+- **Rust Devils variants are patchworks, not tier sets** *(read 2026-12-03: the actors' default object templates, `OBTS`, in `DLCRobot.esm`; an actor's template may add more)*. Actors `DLC01EncBotRaiderAssaultron01a` (devil, `01000EB9`), `...01Template` (demon, `01002444`, the same kit), `02` (succubus, `01007077`), `03` (hag, `0100E6AC`), `04` (gorgon, `0100E6AD`); each takes a different tier per slot. A robot in game is the base body plus each mod's own part file, so there is no single model to read.
+
+| Variant | Plating (tier per slot) | Head | Hands and weapons |
+|---|---|---|---|
+| Devil, Demon | front 04, rear 03, arms 01 and 04, legs 02 and 05 | factory (`headpam`) | construction claws |
+| Succubus | front 08, rear 07, arms 06 and 08, legs 01 and 06 | tier 02 (skull mask) | hammer saw, flamer |
+| Hag | front 10, rear 10, arms 09 and 08, legs 10 and 06 | tier 01 | tier 10 claws, gamma gun, shishkebab |
+| Gorgon | front 09, rear 08, arms 10 and 09, legs 10 | tier 05 record | tier 10 claws, two shishkebabs |
+
+  What names a variant is its head and weapons, not its plating. Gorgon is the nearest to Warmonger (the 09 and 10 mix) but is not one tier.
+- **Front and rear plate files of tiers 05, 08, 09 are skinned to the robot skeleton and do not land with the plain body shift** (rendered 2026-12-03: they ended at the feet or far out); the arms and legs do. Tier 10 landed with the plain shift. Place them with the shared-bone method (`fo4-fitting-to-the-player`). *(read)*
+- **Placed sizes of the Wasteland plate options** (placed on the Assault body, 2026-12-04; torso depth about 12 each side, behind is negative; `measurecatalog.py`): *compact* front 01 (19 deep), 03 (22), 04 (23); rear 01 (14 deep), 04 (22 deep, 26 wide), 03 (24); arms 02, 01, 04, 05 (about 20 wide); legs 01, 02, 05. *Big* rear 05, 07, 09 (34 deep), rear 08 (a spiked fan 110 wide, 42 deep), front 09 (35), arms 03, 06, 08, 10 (30+ wide), legs 09 and 10 (fins 29 behind). Tiers 05, 09, 10 share near-identical legs. Worn in game: compact is what suits a human body; 09 front, back and shoulders stick out too far. *(read; in game for 01, 02, 04, 05, 08, 09, 10)*
+- **Voltaic (`_09`) construction parts have two shapes each**: an animated emissive effect shape (`BSEffectShaderProperty`, float controllers: the electric glow) and a normal lit shape. A writer that handles only lit shaders skips the glow. *(read)*
+- **Metal armor arms** (`Fallout4 - Meshes.ba2`, `meshes/armor/metal/farm{l,r}_{lite,mid,heavy}_1.nif`; shape `FArmR_<Kind>_1:0`; material `Materials\Armor\Metal\MetalArmor1.BGSM`, diffuse `MetalArmor1_d.dds` BC1, brown, mean colour (72, 65, 55)): made for the player body, so they share the wetsuit's skin space and bones and need no fitting. The forearm is the loose parts whose middle is 2 or more units past the elbow joint along the forearm axis; the rest is the elbow piece. **Lite and mid have the same forearm**; heavy adds a hooked spike (loose parts 7, 9 and 28 in `all_parts` order) held on by four clasps (17 to 20), the spike reaching 12 units past the wrist. Vanilla also has `MetalArmorAlloyed`, `Black`, `Painted`, `Polished` and `White` materials, all lighter than the Wasteland plating. *(read; heavy and lite in game)*
+- **The Wasteland plating's texture** is `Actors/SentryBot/WastelandRobotKit_d.dds` (BC3, 2048, mean colour (51, 47, 34)), material `Materials\Actors\Robot\WAstelandRobotKit.BGSM`: soft, about 11 pixels per game unit on a big plate. Warmonger's rear drum (tier 10) has a smooth UV island (30 triangles, 1511 square units, u 0.47 to 0.69, v 0.67 to 0.89, 0.0056 UV per unit): the place to take a plain plating pattern from. *(read; a wrap from it in game looked good)*
 - Factory (base) set is separate, in the same folder: `frontarmorassaultron`, `reararmorassaultron`, `armleft/rightassaultronarmor`, `legleft/rightarmorassaultronupper`, `headarmorpam` (Head Factory Armor), `headarmorassaultron` (Head Factory Hardened Armor). Storage plates: `assaultronsatchel…` and `front/rearsatchelarmorassaultron10` (Warmonger storage plates; Mid Factory Storage Armor).
 - Base robot: `dlc01_torsoassaultron`, `dlc01_legsassaultron`, `dlc01_arm<left|right>assaultron`, `headpam`. Helmets for people, not robots, are in `meshes/dlc01/armor/roboarmor/` (`roboarmorassaultronhelmet`, `…helmetf`, `assaultronhelmego`; not yet looked at).
 - Wiki resist per tier (Fallout Wiki "Automatron robot mods"): factory +4, Primal +5, Grim +6, Cruel +7, Wicked +8, Sinister +9, Savage +10, Brutal +11, Barbaric +12, Merciless +13, Warmonger +14; frames Actuated +16, Voltaic +20, Hydraulic +25. Armorer perk 1 (Wicked to Savage) rising to 4 (Warmonger). *(wiki, unchecked in game)*
@@ -57,7 +72,7 @@ Path `armor/combatarmor/`: `f_arm_mid_l/r`, `f_leg_mid_l/r`, `f_torso_mid` (lite
 - **Torso** has two shapes: a chest decal first, the vest second. Take each shape's own skin block (the vest lists 30 bones, the decal 8); using the first shape's data for both stretched the vest into black spikes. *(in game)*
 - Torso parts: vest 1 and 2; belt 6; groin plate 7 (left off) and its hanging straps 18, 23, 26, 27, 46, 47 (left off); buckles 8, 41, 48, 56, 57; small plates 32, 33, 40; back loops 29, 30, 44, 45; back pouch 3; right-hip pouches 11, 12, 13; left-hip pouches 36 to 39. 57 of 67 parts kept as the metal shape. *(read)*
 - Thigh: the outer plate is 1 of 13 leg parts; the lite leg has the same plate. No flat front thigh plate exists in vanilla. *(read)*
-- Metal armor has only knee and shin pieces (no torso found under `armor/metalarmor`). *(read)*
+- Metal armor is under `armor/metal/` (not `armor/metalarmor/`, which held only knee and shin pieces): arms `farm{l,r}_{lite,mid,heavy}_1`, legs `fleg{l,r}_...`, torso `ftoros_...`, helmets `fhelmet_...` (see the metal armor arms entry in the Wasteland section). *(read)*
 
 ## Base bodies *(read)*
 | Item | Path or record | Notes |

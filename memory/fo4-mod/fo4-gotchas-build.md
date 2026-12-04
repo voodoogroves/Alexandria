@@ -3,7 +3,7 @@ name: fo4-gotchas-build
 description: Rules for building FO4 plugins and models on the Deck without losing rounds. Read before writing or running a build script.
 applies-to: [fo4-mod]
 kind: gotcha
-verified: 2026-12-03
+verified: 2026-12-04
 ---
 
 # Build gotchas (xEdit 4.1.5f, own model scripts, MO2, Steam Deck)
@@ -30,6 +30,15 @@ Detail: `fo4-xedit-scripting`, `fo4-deck-workflow`.
 - A rigid part skinned to a **twist bone** (`UpperTwist1/2`, `ForeArm2/3`) is flung round the limb's axis when the limb rolls: put rigid parts on the swing bone. A housing on the chest is left behind when the collarbone swings and one on the collarbone tears off the torso: blend by distance. See `fo4-fitting-to-the-player`.
 - A model's bone origins are in its skin data (`-R^T T / s` of each bone's skin-to-bone transform); a bone's parent is in `skeleton.nif`, not in the outfit model.
 - Never let a build script wipe the whole extracted folder: it also holds study meshes. Clean only what the script recreates.
+
+## Mixed parts and textures (Assault, 2026-12-04)
+- Vanilla player armor (not robot parts) shares the wetsuit container's skin space and bones: copy its vertex bytes and weights as they are (`plate_item`, with the shape-name prefix of that armor: `F_` for combat armor, `FArm` for the metal arms) and cut it to the loose parts wanted by position along the limb's axis. No fitting.
+- A part with several shapes has one raw vertex block and one bone list **per shape**: take each shape's own (`build_geometry(..., shape_nth, only_nth)`), or its vertex numbers run off the end of the first shape's data. A shape with a `BSEffectShaderProperty` is a different writer: skip it and say so.
+- **Projecting UVs onto a texture atlas streaks**: a spot and density measured from one triangle spill past the plate's UV island into its neighbours. Take the centre and density of a whole big, smooth UV island and keep the patch inside it, or keep the authored UVs and recolour the texture.
+- Recolouring BC1 by scaling both endpoints can flip the block mode (four colours need c0 above c1): when the order changes, swap the endpoints and exchange index 0 with 1 (and 2 with 3 in four-colour mode); check the mean colour before and after. Pulling each endpoint toward its own luminance takes the brown out without a decoder.
+- A generated part needs a normal per vertex (the radial direction at that vertex) to shade smooth; one normal per quad shows as flat facets. Smooth a radius measured from a low-poly surface (local maximum, then blur) or its edges come out scalloped.
+- A build loop must never write an empty model: a wrong path ("this tier has none") wrote empty files and the render showed only the body. Skip and say so, and check a model's shape count after a build.
+- A render shows shape, not texture or shading: say what it cannot show, and check the output of a failed step (a crashed build left an earlier picture in place).
 
 ## Running
 - MO2 must be closed before `ModOrganizer.ini` is edited, or it writes the old value back. Check from the host (see `fo4-deck-workflow`) and wait to be told, then have the person check **Applying script "<name>"**.
