@@ -5,7 +5,7 @@ applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-12-02
 ---
-Tags: *(in game)* loaded and worn; *(read)* seen in vanilla records; *(open)* not checked. Source: the Assault suit (Rhodes `scratch/fo4-assault/scripts/buildplugin.py`), 2026-12-02. Models: `fo4-fitting-to-the-player`. Older records pattern (a copy of a vanilla piece): `fo4-super-t45`.
+Tags: *(in game)* loaded and worn; *(read)* seen in vanilla records; *(open)* not checked. Source: the Assault suit (`fo4-assault-frame` `build/buildplugin.py`), 2026-12-02. Models: `fo4-fitting-to-the-player`. Older records pattern (a copy of a vanilla piece): `fo4-super-t45`.
 
 ## Plugin
 - Light plugin: the `TES4` record carries flags `0x200`; record form version 131; **own IDs are `<number of masters>` then `000800` and up** (one master: `01000800`; three: `03000800`; adding a master only moves that top byte, the console ID `fe...` and saves are unaffected; rewrite every own ID in the file). IDs are never reused: saves hold them. In game the top byte is the light plugin's index: find an item with `help "<name>" 4 ARMO`, then `player.additem <id> 1`. *(in game)*

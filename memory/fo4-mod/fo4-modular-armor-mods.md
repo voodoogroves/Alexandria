@@ -5,7 +5,7 @@ applies-to: [fo4-mod]
 kind: lookup
 verified: 2026-12-04
 ---
-Assault's modular frame (Rhodes `scratch/fo4-assault`): one bound ARMO, an Armor slot whose options swap the whole visible frame and add stats and effects, a Paint slot and five lining slots. Everything below was proven in game unless tagged *(read)*. Record layouts: `fo4-armor-records-from-scratch`; effects and conditions: `fo4-perks-and-damage`, `fo4-gotchas-records`.
+Assault's modular frame (`fo4-assault-frame` (`build/`, `docs/`)): one bound ARMO, an Armor slot whose options swap the whole visible frame and add stats and effects, a Paint slot and five lining slots. Everything below was proven in game unless tagged *(read)*. Record layouts: `fo4-armor-records-from-scratch`; effects and conditions: `fo4-perks-and-damage`, `fo4-gotchas-records`.
 
 ## Swapping the model with a mod (`AddonIndex`)
 - An ARMO lists model entries as `INDX` (uint16) then `MODL` (an ARMA). **The armor shows only the entries whose index equals the current AddonIndex**; several ARMA records can share one index (a body and five plates all `INDX 3`), and an ARMA record can be listed under several indices (reuse the body and the gloves in every group). No mod = index 0.
