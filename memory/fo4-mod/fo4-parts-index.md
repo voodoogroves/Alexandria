@@ -7,7 +7,7 @@ verified: 2026-12-04
 ---
 Text only: no mesh or texture is ever committed (Rhodes `docs/decisions.md`, 2026-11-24). Paths are inside the game's BA2 archives; extract with `baunpack`, each archive into its own empty folder (`fo4-archives`). Part numbers are the loose shapes in the extracted file, counted in file order. **Add a row when a part is reused or measured; say how it is known.** Tags: *(in game)*, *(read)* seen in the files, *(inferred)*.
 
-Seeded from the Assault build (Rhodes `scratch/fo4-assault/handoff.md`, 2026-12-02). How the parts were fitted: `fo4-fitting-to-the-player`; the records: `fo4-armor-records-from-scratch`. **PAX parts (claws, shields, rack, helmet bolt-ons) are not indexed yet**; take them from `fo4-pax` `models/` and `fo4-power-armor-pieces`.
+Seeded from the Assault build (`fo4-assault-frame` `docs/handoff.md`, 2026-12-02). How the parts were fitted: `fo4-fitting-to-the-player`; the records: `fo4-armor-records-from-scratch`. **PAX parts (claws, shields, rack, helmet bolt-ons) are not indexed yet**; take them from `fo4-pax` `models/` and `fo4-power-armor-pieces`.
 
 ## Robot frame (Automatron) *(read)*
 Archive `DLCRobot - Main.ba2`, `meshes/actors/dlc01/robot/parts/assaultron/assaultronconstruction<part>armor_<NN>.nif`. One material: `ConstructionRobotKit.BGSM`, DLCRobot textures. Used by: Assault.
