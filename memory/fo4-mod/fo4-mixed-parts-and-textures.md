@@ -1,0 +1,17 @@
+---
+name: fo4-mixed-parts-and-textures
+description: Building a worn-armor model from mixed vanilla parts and recoloured textures - copying player-armor vertices and weights, multi-shape parts (one vertex block per shape), UV atlas streaks, BC1 recolouring, smooth normals for generated parts, copying an animated effect shape (an electric glow) whole, and checking a build's output. Read before mixing parts from several vanilla models or recolouring a texture.
+applies-to: [fo4-mod]
+kind: lookup
+verified: 2026-12-04
+---
+Source: the Assault frame build (`fo4-assault-frame`, `build/`), 2026-12-04. Moved out of `fo4-gotchas-build` (it had outgrown a gotcha). Fitting basics are in `fo4-fitting-to-the-player`; model-writing basics in `fo4-nif-models`.
+
+- Vanilla player armor (not robot parts) shares the wetsuit container's skin space and bones: copy its vertex bytes and weights as they are (`plate_item`, with the shape-name prefix of that armor: `F_` for combat armor, `FArm` for the metal arms) and cut it to the loose parts wanted by position along the limb's axis. No fitting.
+- A part with several shapes has one raw vertex block and one bone list **per shape**: take each shape's own (`build_geometry(..., shape_nth, only_nth)`), or its vertex numbers run off the end of the first shape's data. A shape with a `BSEffectShaderProperty` is a different writer: skip it and say so.
+- **Projecting UVs onto a texture atlas streaks**: a spot and density measured from one triangle spill past the plate's UV island into its neighbours. Take the centre and density of a whole big, smooth UV island and keep the patch inside it, or keep the authored UVs and recolour the texture.
+- Recolouring BC1 by scaling both endpoints can flip the block mode (four colours need c0 above c1): when the order changes, swap the endpoints and exchange index 0 with 1 (and 2 with 3 in four-colour mode); check the mean colour before and after. Pulling each endpoint toward its own luminance takes the brown out without a decoder.
+- A generated part needs a normal per vertex (the radial direction at that vertex) to shade smooth; one normal per quad shows as flat facets. Smooth a radius measured from a low-poly surface (local maximum, then blur) or its edges come out scalloped.
+- **An animated effect shape (an electric glow, a scrolling texture) is a chain of blocks, copied whole**: the shape (its alpha ref points at a `NiAlphaProperty`), the `BSEffectShaderProperty` (name string at offset 0, first controller at 8), each `BSEffectShaderPropertyFloatController` (next controller at 0, target = the shader at 22, interpolator at 26, controlled variable at 30; 6 and 8 are the UV offsets), each `NiFloatInterpolator` (data ref at 4), `NiFloatData`, and the alpha property (name string at 0). Copy them from the game's own part with every reference renumbered and the two string indices remapped; the geometry takes the same fit as the lit shape beside it. Block positions must be cumulative in the writer (an item is not always five blocks). *(in game 2026-12-04: Voltaic's glow animates)*
+- A build loop must never write an empty model: a wrong path ("this tier has none") wrote empty files and the render showed only the body. Skip and say so, and check a model's shape count after a build.
+- A render shows shape, not texture or shading: say what it cannot show, and check the output of a failed step (a crashed build left an earlier picture in place).
