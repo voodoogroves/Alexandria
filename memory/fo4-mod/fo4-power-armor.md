@@ -3,7 +3,7 @@ name: fo4-power-armor
 description: Power armor modding - the race and skeleton, extra wearables on a suit (ArmorTypePower), arm mod connect points, body slots in use, how backpack mods attach, attach points, T-45 tiers and conflicts with popular mods.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-30
+verified: 2026-12-06
 ---
 Tags: *(in game)* tested by playing; *(read)* read from plugin or model files; *(inferred)* not tested. Source: PAX.
 
@@ -40,7 +40,7 @@ Most suit backpacks are **torso modifications**, which use no body slot. To stay
 ## Records and models *(read)*
 - `PowerArmorRace` has its own skeleton, `actors\PowerArmor\CharacterAssets\skeleton.nif`.
 - Slots used by power armor pieces: 30-39, 41-50, 52, 60.
-- Slots 53 to 58 in the base game, DLC, Creation Club and the few mods present (2026-11-27): **no wearable item on 53, 56 or 57**, but naked body armor addons list **33, 52, 53**. 55 has a DLC face mask; 54 and 58 have bags in one installed mod.
+- Slots 53 to 58 in the base game, DLC, Creation Club and the few mods present (2026-11-27, rechecked 2026-12-06): **no wearable item on 56 or 57**, but naked body armor addons list **33, 52, 53**. 55 has a DLC face mask; 54 and 58 have bags and backpacks in one installed mod (Eli's compendium: 54 backpacks, 58 bags). Wearable Backpacks and Pouches uses 54 to 57. Full table of who uses 46 to 61: `fo4-materials-and-models`, biped slots.
 - A piece of ours on slot 53 equipped and showed on the suit. *(in game)*
 - Each base game left arm mod model has parent points `p-Misc`, `p-Paint`, `p-Lining` and attaches by `C-LArmMod`; none has a forearm accessory point.
 - Reading and previewing these models: `scripts/nif/` in Rhodes.

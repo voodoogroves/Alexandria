@@ -3,7 +3,7 @@ name: fo4-modular-armor-mods
 description: Making one armor item whose look, resistances, effects and linings are workbench mods - AddonIndex model swaps, OMOD properties, loose mods (free reinstall), cloning vanilla lining and legendary mods at build time, own on-hit effects, a static workbench picture, first-person arm models, a Papyrus test logger, vanilla strings, light plugin ids, and how vanilla stealth armor works. Read before designing mods for an armor item.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-04
+verified: 2026-12-05
 ---
 Assault's modular frame (`fo4-assault-frame` (`build/`, `docs/`)): one bound ARMO, an Armor slot whose options swap the whole visible frame and add stats and effects, a Paint slot and five lining slots. Everything below was proven in game unless tagged *(read)*. Record layouts: `fo4-armor-records-from-scratch`; effects and conditions: `fo4-perks-and-damage`, `fo4-gotchas-records`.
 
@@ -25,6 +25,11 @@ A slot is an **attach point** keyword (type 2) listed in the item's `APPR`; its 
 ## Cloning vanilla mods at build time
 Read the vanilla OMOD's property block (the last `24 x count` bytes of `DATA`) and its recipe (`FVPA`, `CTDA`, `INTV` of the `COBJ` whose `CNAM` is that OMOD), and write our own OMOD at our attach point with our target keyword: the effects, material costs and Armorer perk gates stay vanilla's. **Names and descriptions are localized ids**: read `strings/fallout4_en.strings` (names) and `.dlstrings` (descriptions) from `Fallout4 - Interface.ba2` (`dlcrobot_en.*` in `DLCRobot - Main.ba2`): a header (count, size), a directory of (id, offset) pairs, then the strings (zero-terminated; `.dlstrings` have a length first). Write our plugin's `FULL` and `DESC` as plain text. Read at build time; never commit the text.
 
+## Addon groups: group 0 is always drawn; one piece per item works *(in game 2026-12-05)*
+- An ARMO's models are `INDX` + `MODL` pairs; a mod's `AddonIndex` picks a group. **Group 0 is drawn whatever is installed**: a default model in group 0 stayed on screen under every style mod and hid them. Put only what must always show in group 0 (our frame: the body and gloves) or leave it out (a piece that shows nothing until a style is installed).
+- A **separate armor item per limb** works: a bare frame claiming slots 33 to 40 only, and a piece item in slot 43 with its own attach point, keyword and style mods (Warmonger, Voltaic, Hydraulic right arms) swapped at the armor workbench. The workbench lists only worn items with a mod slot that has an available mod; **a free recipe (`COBJ`) per mod was needed** for the piece to list (loose mods alone did not).
+- The prototype is `feature/right-arm-prototype` in fo4-assault-frame (build switch `ASSAULT_PIECE_TEST=1`).
+
 ## Light plugin ids
 A light (ESL) plugin's object ids must be `0x800` to `0xFFF`. **Console ids are `FE` + the plugin's load-order number (three digits) + the last three digits of the file id**; the load-order part changes. Say the last three digits, and use `help "word" 4 ARMO` for the full id.
 
@@ -42,8 +47,10 @@ A constant enchantment whose effect is the vanilla add-perk effect (`001F4423`, 
 ## The workbench picture is the item's ground model *(in game)*
 The green hologram at the armor workbench (and the dropped item) is the ARMO's ground model (`MOD2`), one picture for every mod. A skinned frame model does not show as an item; build a **static** copy: take a vanilla static ground model (the wetsuit's `OutfitGO.nif`: root, `BSX`, collision, shape, shader, textures) and write our shapes into its shell with the **20-byte static vertex** (position, UV, normal, tangent; descriptor `0x0001B00000430205`), the skinned flag cleared in the shader, a bounding sphere from the used vertices. Scale to fit (0.22 for a figure 140 tall) and **centre on the body and not on a spike**: thin parts that stick out (an antenna) skew the centre, and the model sits low; a fixed lift fixes the rest. Collision stays the donor's.
 
-## First-person arm models *(built; the complaint list was in game, the result is not)*
+## First-person arm models *(in game 2026-12-05)*
 In first person the camera sees the worn arm model, and `<name>_1st.nif` beside it is used if present (PAX proved the name). Shoulder and upper-arm pieces swing into view on blocks and power attacks. Rule that works for any arm: keep only parts skinned mostly to the forearm or hand (`nifpreview.py info` lists each part's bones; `trimparts.py` collapses the others). A left arm that is all upper arm is left with one tiny part.
+**Correction (2026-12-05, in game):** a `<name>_1st.nif` beside the model was **not** picked up for our bound frames: it needs the first-person fields on the arm addon, `MOD4` (male) and `MOD5` (female), each a path with its `MO4T` / `MO5T` hash block (vanilla's arm addons carry them). Without them the game drew the full third-person model at the camera. **The body is the same:** a body-slot model (the robot body every frame wears) also needs its own first-person model, or all of it is drawn: its upper arm and collarbone swung into view while sneaking or with the Pip-Boy up, on every frame. Make the body's first-person copy keep only forearm and sleeve parts. (The PAX note that the name alone works may have held because PAX copied vanilla addons that already had `MOD4` / `MOD5`.)
+
 
 ## Testing riders: a Papyrus logger *(in game 2026-12-04: equip popup, rider list and the fight verdict all work)*
 Base Papyrus (no F4SE) cannot list worn items, read the console target, or print names. What works: an `ActiveMagicEffect` on the item (the Medic Pump effect's `DATA`, `VMAD` for one script) with `OnEffectStart` (equip), a timer, `Actor.GetAllCombatTargets()`, `HasMagicEffect`, `HasPerk`, `WornHasKeyword` (one marker keyword per option names the worn option), `IsEquipped`, `GetValue`, `Debug.MessageBox` (an OK popup, screenshot-friendly), `Debug.Notification`, `Debug.Trace` (needs logging on in the ini), and a global function for the console: `cgf "NS:Script.Function" arg`. `ObjectReference.GetDisplayName`, `Form.GetName` and `Actor.GetWornItem` do not exist in the base scripts.
