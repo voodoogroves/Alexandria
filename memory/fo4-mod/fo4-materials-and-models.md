@@ -3,7 +3,7 @@ name: fo4-materials-and-models
 description: Recolouring with material swaps and new textures, loose files, asset paths, armor addon models, biped slots.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-24
+verified: 2026-12-06
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -28,6 +28,23 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 How clothing uses slots: `fo4-armor-and-clothing`. Slots in power armor: `fo4-power-armor`.
 
 `46` Headband, `47` Eyes, `48` Beard, `49` Mouth, `50` **Neck** (`0x00100000`), `51` **Ring** (`0x00200000`), `52` Scalp, `54` Unnamed. The Gemini brainstorm calls 52 the Ring slot; it is Scalp.
+
+**Who uses the high slots (46 to 61)**, read from every ARMA `BOD2` in the base game, all DLC, the Creation Club plugins on disk, the installed mods and the downloaded backpack mods (2026-12-06, *(read)*). Slot number = bit + 30, so `0x01000000` is 54.
+
+| Slot | Used by |
+|---|---|
+| 46 to 53 | vanilla head, face, neck, ring, scalp and naked-body pieces, plus a few mods (Eli's compendium, the Prudy jumpsuit, the underwear mod) |
+| 54 | Eli's compendium backpacks (4); Wearable Backpacks and Pouches (3258, 8 bags, and its Power Armor Carry Capacity add-on); Power Armor Backpacks (39300) |
+| 55 | Wearable Backpacks and Pouches (8 bags); a Far Harbor face mask (`DLC03_AARoboBrainFaceMask`) and one Contraptions item |
+| 56, 57 | **nothing in the game, DLC, Creation Club plugins on disk or installed mods.** Only Wearable Backpacks and Pouches (the same 8 bags again on each, so a user places a bag on 54, 55, 56 or 57) |
+| 58 | Eli's compendium bags (3: basic, medic, hipster). The **Modular Military Backpack** (Creation Club) is believed to use 58 *(owner's reading; its `ccFSVFO4001-ModularMilitaryBackpack.esl` is not on disk here, only its archives, so not read)* |
+| 59 | vanilla effects (hover glows, fog crawler nets, sentry overheat) |
+| 60 | vanilla, heavily used (126 addons in `Fallout4.esm`), power armor |
+| 61 | vanilla effects and lights (spotlights, the death eyes): 57 in `Fallout4.esm` |
+
+Free for a new worn item: 56 and 57 clash only with bags the user chooses to put there (Wearable Backpacks). 59 to 61 belong to vanilla effects and lights.
+
+**Community convention (pasted by the owner 2026-12-06 from a web search summary; *not verified*, attributed there to a "Standard Biped Slots" chart by Gambit77 of Armorsmith Extended, and to the Independent Fallout Wiki).** 54 backpacks, capes, cloaks; 55 belts, hip holsters, satchels; 56 shoulder harnesses, bandoliers; 57 plate carriers, tactical vests, backup capes; 58 body jewelry, weapons holstered on the back; 59 shields and grenades (avoid); 60 Pip-Boy (do not overwrite); 61 off-hand accessories and effects. Also repurposes underarmor slots 36, 37, 39 and 40 for layered add-ons. Our files agree on 59 to 61 being vanilla-used. Wearable Backpacks uses 54 to 57 on purpose (a bag on any of the four). The Assault mod put its back on 56 and its waist on 57 (owner, 2026-12-06): by the convention that is a harness and a vest slot; a back plate would fit 54 and a waist 55, but those are where backpacks and belts live.
 
 ## Vanilla asset paths (checked against `Fallout4 - Meshes.ba2` / `Materials.ba2`, Steam install, 2026-11-22)
 

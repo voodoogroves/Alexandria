@@ -3,7 +3,7 @@ name: fo4-perks-and-damage
 description: Perks from equipped items with no script, perk entry points, resist effects (poison, fire, radiation, energy) and stat buffs on worn items, persuade and intimidate, armor penetration chains, damage resistance formula.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-29
+verified: 2026-12-06
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -47,6 +47,17 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - **Gemini's record names** for these (`mod_Legendary_Weapon_IgnoreArmor`, `Perk_Legendary_Weapon_IgnoreArmor`, `dn_HasMeleeMod_ArmorPenetration`) do not exist in the game data; its `ArmorPenetration` stat description ("0-100, % armor ignored") was right. Treat its structure as a lead and its identifiers as unverified.
 - **Console `help` syntax that works:** `help "word" 4 WEAP`; the wiki "Form ID" of a unique can be a placed reference, not the item.
 
+## The Automatron robots' own rider system: one perk, one spell, a ladder of conditioned effects *(read from `DLCRobot.esm`, 2026-12-06; not yet run on a player)*
+- **Every robot armor part carries two things:** an enchantment that adds **+1 (energy +2) to a shared actor value** (`DLC01Bot_BleedDamage_AV` `01001254`, `..._RadsDamage_AV` `01001256`, `..._PoisonDamage_AV` `01001257`, `..._EnergyDamage_AV` `01001292`, and Knockdown, Stagger, Burn values), and the **common armor enchantment** `DLC01Bot_CommonArmorEnch` (`01001258`), which adds the perk below. The values add up across parts: four bleed parts make bleed 4.
+- **One perk**, `DLC01Bot_CommonArmorPerk` (`0100128c`): entry point 51 (Apply Combat Hit Spell), function 10, applies the spell below on a hit, with the weapon conditions (tab 1) **unarmed OR 1H melee OR Handy pincher OR Handy saw** (the same kind of melee-only condition we use).
+- **One spell**, `DLC01Bot_CommonArmorSpell` (`0100128b`): a **ladder of effects, each with its own condition `GetValue(<value>) >= N` (function 14, Run On = 1)**, so each effect switches on from the wearer's own count and **many effects land in one hit with no combinations**. The rungs: bleed 1 to 8 (`DamageHealthContact`, 3 times the rung a second, 3 s), poison 1 and 2 (3, 6 a second, 5 s), radiation 1 to 4 (`DamageRadiationWeapon`, 20 to 35), Knockdown 1 and 2 (15% and 30% chance: `GetRandomPercent` function 77 plus the value), Stagger 1 and 2 (the same chances), burn (needs `LeftAttackCondition` and a melee keyword).
+- **Energy damage** is separate (`DLC01Bot_EnergyDamagePerk` `01001291`, an outgoing-damage entry reading `DLC01Bot_EnergyDamage_AV`, 1% a point); that one is proven on the player (`fo4-modular-armor-mods`).
+- **For a player:** set the values with an armor mod's ActorValues property (as the energy value was) and add the common perk with our own add-perk enchantment: no new spell needed. The robot's rungs read the values of the attacker. Untested on a player.
+- **Played (2026-12-06, prototype in `fo4-assault-frame`):** the perk reaches the player only through a **model mod's Enchantments property**; the same enchantment as the frame item's built-in effect (EITM) did nothing (the frame has mod slots, so probably instance data). With each piece adding its points through the ActorValues property the values add exactly (six pieces at +2 read 12; a new game starts at 0), Voltaic's energy bonus showed on the dummy, and poison showed on melee. **Values can drift in a save** (a constant negative offset after the plugin's numbers changed while pieces were worn): after a release never change the points a model adds.
+- **Measured bleed (2026-12-06, a feral ghoul of 70 health, one weak melee swing, the robot's perk worn by the player):** 1 point = 1 damage a second for 3 s (4 in all), 3 points = about 4.4 a second (13), 6 points = about 8.8 a second (26). **Only the highest rung applies (the rungs do not add) and the damage is linear in the count**, about 1.5 a second per point, roughly half the ladder's listed 3N a second. It is flat: it does not scale with the weapon. `HasMagicEffect` is true for every effect of the ladder spell, including those whose conditions fail, so it cannot show which rungs are active; read the target's health instead.
+- **Test targets (read from the races, 2026-12-06):** `FeralGhoulRace` has **PoisonResist 150 and RadResistExposure 1000**, so a feral ghoul shows the poison cloud but takes no poison damage and no radiation: use it for bleed and energy only. `MoleratRace` has no poison or radiation resistance (EnergyResist 5): an aggressive mole rat (`LvlMoleratAggro512`, `0007CEBC`) is a plain melee target for poison and radiation. The Assaultron race itself carries PoisonResist 488 and immunity perks.
+- Conditions on effect entries inside a spell are fine when the record is written as bytes (EFID, EFIT, then its CTDA); only xEdit's script `Add` could not create them (`fo4-gotchas-records`).
+
 ## Fallout 4 damage resistance (formula verified 2026-11-23 against the wiki page)
 
 - **Formula (verified; Chris read it on the Fandom "Damage Resistance" page):** `DamageCoeff = max(0.01, min(0.99, (0.15 x Damage / Resistance)^0.365))`, `DamageFinal = Damage x DamageCoeff`. Roughly `0.5 x (Damage/Resistance)^0.365`. The page's rendered equation is the source; fallout.wiki (summary fetches) agreed except for the 0.01 floor. The Fandom copy blocks automated reads with HTTP 402.
@@ -64,3 +75,10 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 
 ## Persuade and intimidate *(xEdit)*
 `Mod Charisma Challenge Chance` Add Value is persuade (Black Widow, Lady Killer: +10/+20/+30). `Mod Player Intimidation` exists but no vanilla perk uses it.
+
+## Melee damage for a worn piece (played 2026-12-06, `fo4-assault-frame`)
+- **The robot's own melee effect does nothing on a player.** `DLC01Bot_FortifyMeleeDmgEffect` acts on actor value `0x2DE`, which has no record in `Fallout4.esm` and no console name (`getav MeleeDamage` fails). Carry weight (`0x2DC`) and speed (`0x2DA`) from the same robot enchantments do work through an OMOD ActorValues pair (260 to 270 carry; speed 110 with two +5 parts).
+- **What works:** a hidden perk, a copy of Big Leagues' first entry (entry point `0x23`, multiply, `EPFD` 1.05) with its tab-0 `HasPerk` check dropped, given by a constant add-perk enchantment through the mod's Enchantments property. One perk per arm so two arms stack (32 to 33 to 35 on a Power Fist).
+- **Big Leagues names only `WeaponTypeMelee1H` (`0004A0A4`) and `WeaponTypeMelee2H` (`0004A0A5`).** Unarmed weapons (Power Fist, claws) carry `WeaponTypeUnarmed` (`0005240E`): add it as a third OR condition or "melee" misses fists. A 5% bonus on a 16-damage baton is invisible on the dummy; test on a bigger weapon.
+- **Console:** `help <name> 4 <TYPE>` does not find plugin records by name (editor ids are not kept at run time). A light plugin's form ids are `FE` plus the plugin's index among the active light plugins (three hex digits) plus the object id: read the real prefix from `help <known item> 4 ARMO` output, which prints the full id (ours were `FE0A7xxx`, not the computed `FE001xxx`).
+
