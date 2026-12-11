@@ -3,7 +3,7 @@ name: fo4-gotchas-build
 description: Rules for building FO4 plugins and models on the Deck without losing rounds. Read before writing or running a build script.
 applies-to: [fo4-mod]
 kind: gotcha
-verified: 2026-12-04
+verified: 2026-12-09
 ---
 
 # Build gotchas (xEdit 4.1.5f, own model scripts, MO2, Steam Deck)
@@ -20,6 +20,7 @@ Detail: `fo4-xedit-scripting`, `fo4-deck-workflow`.
 
 ## Own models (`fo4-nif-models`)
 - Rebuilding a model's string table: rewrite every string index. A lighting shader has two (material and root material). Miss one and the game crashes at random.
+- **Only the first shape of a model may be a "frame" item** (one that reuses the container's own skin block): its skin points at the block after the first item, so as a later shape it reads another item's bone data (36 bones, not the 88 it lists) and floats off the body, with no error. Put it first and compare bone counts of each skin instance and its bone data after writing (`fo4-assault-frame` `writewaist.py`, 2026-12-09).
 - A model crashes the game: get a crash log (`fo4-testing`) before swapping parts.
 
 ## Worn armor fitted from other parts (`fo4-fitting-to-the-player`)
