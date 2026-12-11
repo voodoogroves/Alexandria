@@ -35,3 +35,8 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the records. Source: th
 - Painting whole 4x4 blocks stair-steps at distant mip levels; blend and re-encode edge blocks.
 - BC3 (the Surgical Mask): recolour the colour half of each block and keep the alpha half.
 - Sequin Dress: `0011A27B`, addon `0011A27A`; the swap goes on the addon (`MO2S` male, `MO3S` female).
+
+## Wrist guards and the Pip-Boy slot *(read from records and meshes, 2026-12-07; the screenshot is in game)*
+- **Mechanist Armor** (`DLC01_ClothesMechanistArmor` `01008BC1`, DLCRobot) wears long steel gauntlets and gloves on both forearms. The model is `dlc01/armor/mechanist/mechanistbody.nif` (female; `mechanistbodym.nif` male) and is player-skinned. The right gauntlet is a loose tube (`ForeArm1` to `3` bones) with two wrist rings over a black glove; the left matches and **hides the Pip-Boy**. Its body addon `01008BC0` sets biped bit 30 (slot 60), the Pip-Boy's slot (`PipboyAA` `0001ED3D`, `pipboylowplayer.nif`; variants `PipboyVault81` and `PipboyDusty`). The armor record itself does not claim it. First person with the screen up is untested for our pieces.
+- `armor/metal/mgloves_heavy_1.nif` is mostly a forearm guard (skinned to `ForeArm3_skin`, a few small parts to the hand); **no `ARMA` in `Fallout4.esm` uses it** (DLCs not checked).
+- The Assaultron hand plates and Robobrain hand armor sit in a different frame from the arm files and need bone work to place; the Hydraulic hand's rods are tilted with the hand.

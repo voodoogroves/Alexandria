@@ -3,7 +3,7 @@ name: fo4-publishing-bethesda
 description: Publishing a Fallout 4 mod to Bethesda.net Creations (console and PC) from the Steam Deck - running the Creation Kit through MO2, why console archives need loose files, the upload dialog, the page fields and image sizes, review. Read before uploading a mod to Bethesda.net.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-07
+verified: 2026-12-11
 ---
 Done once, for `assaultron-armor` (PlayStation, 2026-12-07). Nexus is separate (`fo4-regalia-of-mystery` and `fo4-assault-frame` `build/package.py`).
 
@@ -34,3 +34,11 @@ Done once, for `assaultron-armor` (PlayStation, 2026-12-07). Nexus is separate (
 
 ## Order that worked
 Load in CK via MO2, read EditorWarnings, upload dialog (tick the platform, Include Archives, Generate on the console row), Create, edit the page and add images, Publish, then clean up overwrite and the loose mod. Record the content ID, URL, platform and date in the project's release record.
+
+## Updating an existing creation (done for `assaultron-armor` 1.3, 2026-12-11)
+- **Upload page shows an Edit button** when the plugin is already a creation: pressing it updates that page (the title and content id carry over; the owner believed the id stayed the same, not confirmed against the printed result). Same upload dialog as the first time: PlayStation ticked, Include Archives ticked, Generate on the console row, Pack files once.
+- **In the CK: File, Data, tick the plugin (its masters tick themselves), Set as Active File, OK.** The upload page only offered the plugin once it was active (the wiki only says "Active" means selected for saving). Answer No to any save prompt.
+- **MO2 resets a new mod to unticked when it opens**, even if its `modlist.txt` line says `+` (the temporary loose-files mod, like new plugins). With it off, Generate printed "Could not find model" for every model (154 lines in `EditorWarnings.txt`). Tick it in MO2's list before running the CK, and **read `EditorWarnings.txt` before Generate**: a clean load has no "Could not find model" lines.
+- **`EditorWarnings.txt` is rewritten at load**; warnings about our plugin carry `<CURRENT>`. Expected and harmless: slot 56 "invalid Biped Object slot for HumanRace", and "ModAssociation keyword does not work in instance data" on OMODs that add a keyword (the Novatron set keywords; the keywords still counted for `WornHasKeyword` in game).
+- **Generate writes nothing**; the leftovers in MO2's `overwrite` appear on upload (the 1.0 list: `PS/`, both `_ps.ba2`, the `.esl`). Close the CK and MO2 first, then delete them and the temporary loose mod.
+
