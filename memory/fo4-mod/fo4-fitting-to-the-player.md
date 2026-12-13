@@ -3,7 +3,7 @@ name: fo4-fitting-to-the-player
 description: Fitting a vanilla shape (a robot frame, armor plates) onto the player as worn armor with your own scripts - the container model, skin instances and bone maps, folded triangles, cutting flat parts finer, fitting to the suit's true surface, decals, feet and boots, generated straps. Read before building worn armor from parts of another model.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 Tags: *(in game)* seen by the owner; *(read)* seen in the files; *(measured)* checked with a script against the written model. Source: the Assault suit (`fo4-assault-frame` (`build/`, `docs/`): `writeframe.py`, `fitlib.py`, `poke.py`), about twenty rounds, 2026-12-02. Parts and paths are in `fo4-parts-index`; model-writing basics in `fo4-nif-models`; the records in `fo4-armor-records-from-scratch`. **Numbers are for the female body and the Marine wetsuit container.**
 
@@ -70,3 +70,13 @@ Source: `fo4-assault-frame` (`build/`, `docs/`) (`hydraplace.py`, `writehydra.py
 - **Reading their placement notes from in-game screenshots:** spatial words are physical ("put a pillow under it" meant lower down the shoulder, toward the ground, not behind the item); "right" depends on the camera, so say how it was read; the green crosshair can be where they want the thing. Junk may slump and tilt and sit off right angles; it should rest on something, look attached, and be readable through any cage.
 - **Render a close view of the built model and look at it before installing**: several faults (an item stretched, or pushed out of its cage) showed only there.
 - The Power Armor menu hides the shoulder: ask for a clear shot (no menu).
+
+## Placing borrowed parts: lessons from PAX (2026-12-12, in game)
+Words and the placement loop: `fo4-placement-vocabulary`.
+- **Match the part to a reference before placing it.** Render the candidate alone, labelled with its part number, on the model it came from. The sentry "launchers" were first built from torso parts 7 and 8 (squat drums); the real tubes are the separate shoulder cluster grenade launcher model. *(in game)*
+- **Use the whole part.** A car tail fin trimmed or clamped to fit grew a hook and a spike; the whole part, with a straight line fitted to its lower edge and every vertex lifted by it, sat right. *(in game)*
+- **Mirror with the mirror twin** (car parts 10 and 11, left and right fin), not by reusing one part. The twins number vertices differently, so match by position: left against the mirrored right to 0.14 units, against 1.5 with the same part reused. *(measured)*
+- **Roll a part round the limb's axis and snap it to the surface** rather than sliding it sideways; a sideways slide tilts its up direction and leaves it half inside the arm. *(in game)*
+- **Mesh space is not bone space.** The jetpack mesh is in suit coordinates; dropped on the chest bone as if bone-local, the nozzles floated off the back. Convert like the collar and mask. *(in game)*
+- **Fur over the root hides a join**: a fringe of fur cards over where feathers or blades meet a plate, or parts sunk under the fur, fixed "floating" and "clipping" complaints cheaply. *(in game)*
+- **Press roots into curved surfaces**: on a curved crown, feathers pointing along the surface leave their ends in the air; angle the inner layer slightly into the surface and keep lift to tenths of a unit. *(in game)*

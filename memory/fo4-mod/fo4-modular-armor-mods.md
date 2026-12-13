@@ -3,7 +3,7 @@ name: fo4-modular-armor-mods
 description: Making one armor item whose look, resistances, effects and linings are workbench mods - AddonIndex model swaps, OMOD properties, loose mods (free reinstall), cloning vanilla lining and legendary mods at build time, own on-hit effects, a static workbench picture, first-person arm models, a Papyrus test logger, vanilla strings, light plugin ids, and how vanilla stealth armor works. Read before designing mods for an armor item.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-05
+verified: 2026-12-13
 ---
 Assault's modular frame (`fo4-assault-frame` (`build/`, `docs/`)): one bound ARMO, an Armor slot whose options swap the whole visible frame and add stats and effects, a Paint slot and five lining slots. Everything below was proven in game unless tagged *(read)*. Record layouts: `fo4-armor-records-from-scratch`; effects and conditions: `fo4-perks-and-damage`, `fo4-gotchas-records`.
 
@@ -69,3 +69,11 @@ The path, so a later project does not redo the experiments:
 2. **The Assaultron's own body as underarmor, one bound ARMO per frame** (Stealth, Hydraulic, Actuated, Voltaic, then the Wasteland plate tiers) fixed the look and closed the layering complaints (the body slot is replaced, so nothing layers on it). Each frame was its own item, so paint, linings and effects had to be copied per frame, and every new frame meant another item and recipe.
 3. **One bound ARMO whose options are workbench mods** (the pattern above) replaced them: the look swap (`AddonIndex`), stats, effects, paint and linings are mods on a single item, and loose mods make switching free after the first install. The old ARMOs were dropped from the plugin on 2026-12-04; **their model addons stay**, because the options swap those models in (an orphan addon is harmless).
 What carried over from the experiments: the fitting and bone work (`fo4-fitting-to-the-player`), the record layouts (`fo4-armor-records-from-scratch`), and the part sources (`fo4-parts-index`). The base item is made by a chemistry station recipe gated on the robot workbench being craftable (`GetStageDone` on `DLC01MQ01` 3000, the condition vanilla's own robot workbench recipe uses) plus a perk; *(in game 2026-12-04: the recipe stayed hidden while `GetStageDone DLC01MQ01 3000` was 0 and showed, with its perk and cost, after `setstage DLC01MQ01 3000`; the console prints the result.)*
+
+## Locked mods and names: lessons from PAX (2026-12-12, in game)
+- **A mod pre-installed in the default combination does nothing** when it is a Misc mod, whether a hidden bundle or the vanilla jetpack mod itself. A **worn enchantment on the piece** works (the jetpack flew with flame and smoke). The Scrappy pieces already did this.
+- **The "No Misc Mod" label is a placeholder mod already in the default combination.** A label added beside it loses; replace the placeholder. Real vanilla mods placed this way (Hydraulic Bracers, Explosive Vent, Kinetic Dynamo) showed in their slots and gave the game's own prefixes ("Vented", "Hydraulic", "Dynamo"); built-in effects add no prefix.
+- **Prefer the game's own mods in their own slots** (simpler, other mods still find them) and put only what has no vanilla mod on the enchantment.
+- **Name every test piece with a naming rule first.** A copy of an X-01 piece reads "X-01 Right Arm"; without a rule the owner cannot tell it from vanilla. The vanilla arm's own mod list copied with one id swapped did not load; write the list from scratch in the format that works (Scrappy).
+- **`player.additem` of a vanilla id gives the vanilla item**, not ours; give `help "<name>" 4` to find our ids, and put commands in a code block (selecting a target is awkward on the Deck).
+- **Keep names and descriptions in one master text file** the build reads (`docs/<area>/text.md` in PAX), so the owner can edit them and rebuild.

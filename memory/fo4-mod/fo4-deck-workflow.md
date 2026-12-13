@@ -3,7 +3,7 @@ name: fo4-deck-workflow
 description: The round-by-round build and lookup loop with MO2 - running scripts, editing MO2 ini, saving plugins, adding loose-file mods.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 Generic tools live in Rhodes `scripts/xedit/`; a project's build scripts live in its repo.
 
@@ -67,3 +67,6 @@ How a build or lookup round runs on the Deck, so each round costs the person as 
 - **How:** start it in the background (so the owner can talk meanwhile), then check the heartbeat after about 3 minutes and tell the owner where it is. `QUIET` for 3 minutes or more means look at the log. Raise `-t` or `-m` for a build known to need more; say so.
 - **If it says REFUSED**, another build is running: read the pid and log named in the line; never start a second one, and never delete the lock to get around it.
 - The cap is virtual memory (`ulimit -v`), so a python build that maps a lot may need `-m 12000`; a `MemoryError` line in the log with the cap named means raise it, not that the build is broken.
+
+## A new test mod must be registered (2026-12-11)
+Copying files into `mods/<name>/` is not enough: MO2 lists only mods in a profile's `modlist.txt`, and the plugin must be in `plugins.txt`. Add `+<mod name>` (and the plugin line) to the profile you launch from, with MO2 closed; MO2 re-reads it on launch or on a profile switch (Default, then back). Loose-file mods also need the profile's game-ini lines (above). Build scripts for test mods should do all of this and refuse to run with Fallout 4 open, or a first test fails for plumbing and costs a dozen rounds. A search for the process from inside the sandbox cannot see the host's MO2 or game; trust the owner's word or the script's own check. Make a dedicated profile per project (a PAX profile) so other tests stay off.
