@@ -3,7 +3,7 @@ name: fo4-papyrus
 description: Papyrus scripting basics checked against the vanilla sources - where the sources and compiler are, class hierarchy, inventory and hit events, message boxes, differences from Skyrim. Read before writing any script, holotape pickup unlocks.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-01
+verified: 2026-12-23
 ---
 Compiling works on the Deck (setup and command in `fo4-deck-mo2-setup`) and our scripts run in game (2026-11-29). Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki; *(in game)* tested by playing. Working example: `fo4-pax` `papyrus/PAX/TorsoVolley.psc`.
 
@@ -46,6 +46,11 @@ A global function runs from the console: `cgf "NS:Script.Function" 60`. Put the 
 
 ## Speed *(in game)*
 Many native calls wait for a frame (`PlaceAtMe`, `MoveTo`, `SetAngle`, `Fire`; the wiki marks which do not). Eight shots done in a row took seconds. Make objects beforehand and start each action with `Utility.CallGlobalFunctionNoWait`: it then reads as one blast. A counted `Wait` loop runs far longer than its sum: time with `Utility.GetCurrentRealTime()`.
+
+**That clock restarts at 0 on every game launch, but script variables are saved** *(in game, 2026-12-23)*: a cooldown that stores it can stay stuck for many minutes after a relaunch ("cooling down 800 seconds"). Treat a stored time later than now as expired.
+
+## Making enemies attack the player *(in game, 2026-12-23)*
+`who.StartCombat(player, true)` on hostiles already in combat: 6 of 6 fighting someone else had the player as `GetCombatTarget()` 2 seconds later. When testing it, count targets before and after, without a companion: enemies also turn on you when the companion goes down.
 
 ## Skyrim material
 Skyrim tutorials and AI-written code often use Skyrim idioms. Check every function and base class against the sources above, and treat F4SE functions as a separate dependency (the wiki lists them as "F4SE Member Functions").

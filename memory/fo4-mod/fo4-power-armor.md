@@ -51,7 +51,7 @@ Most suit backpacks are **torso modifications**, which use no body slot. To stay
 - *(inferred)* Our own item with our own piece mod collides with neither, and gets neither's slots.
 
 ## An effect that works only while another piece is worn *(in game, 2026-12-23)*
-- Put a marker keyword (`KYWD`) in the `KWDA` of the piece that must be worn. `WornHasKeyword` sees it on a worn power armor piece as a condition. From a script (`Actor.WornHasKeyword`) it is built but not proven yet.
+- Put a marker keyword (`KYWD`) in the `KWDA` of the piece that must be worn. `WornHasKeyword` sees it on a worn power armor piece both as a condition and from a script (`Actor.WornHasKeyword`).
 - No script needed: the other piece's `EITM` enchantment holds the effect with a `CTDA` `WornHasKeyword` (function 682) after its `EFIT`. It switched off and on again with the marked piece, for actor value effects and for vanilla's add-perk effects.
 - A mod's (`OMOD`) own entries take no condition, so move the effect off the mod.
 - Vanilla Braced (`001833A0`) gives `ArmorBlockPercent` twice: 25 from its enchantment and 15 as a direct actor value entry *(read)*.
