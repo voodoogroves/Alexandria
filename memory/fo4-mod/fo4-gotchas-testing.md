@@ -3,7 +3,7 @@ name: fo4-gotchas-testing
 description: Standing rules for assets, hand-offs and in-game tests. Read at the start of any FO4 mod work.
 applies-to: [fo4-mod]
 kind: gotcha
-verified: 2026-11-29
+verified: 2026-12-24
 ---
 
 # Asset and testing gotchas
@@ -24,4 +24,4 @@ Detail: `fo4-testing`, `fo4-deck-workflow`, `fo4-materials-and-models`.
 - Fandom and Nexus have refused automated reads: do not route around it; ask for pasted text. Treat AI-generated record details as leads until read.
 - Say what is verified in game and what is only built or read.
 - For anything visual, render mockup pictures and let the owner adjust them before building a model; then add one object per in-game round.
-- **An effect that fails on an old test save: retest on a clean save before changing the build.** The robot's stagger rung showed nothing in about 50 hits, we built a replacement chain, and then a fresh save with newly crafted pieces staggered at 100%; values and perks that mods add drift in a save when the plugin changed while pieces were worn (2026-12-06, `fo4-assault-frame`). Clean save first, then investigate.
+- **An effect that fails on an old test save: retest on a clean save before changing the build.** The robot's stagger rung showed nothing in about 50 hits, we built a replacement chain, and then a fresh save with newly crafted pieces staggered at 100%; values and perks that mods add drift in a save when the plugin changed while pieces were worn (2026-12-06, `fo4-assault-frame`). Clean save first, then investigate. Again on 2026-12-24 (`fo4-pax`): a perk from a worn effect stayed on for good after the plugin changed under the piece, and `player.removeperk` did not clear it; a clean save read right. Take the old pieces off before installing a changed build, and check `player.hasperk <ID>` reads 0 before a test.
