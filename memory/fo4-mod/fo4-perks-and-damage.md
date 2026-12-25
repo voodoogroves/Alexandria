@@ -1,9 +1,9 @@
 ---
 name: fo4-perks-and-damage
-description: Perks from equipped items with no script, perk entry points, resist effects (poison, fire, radiation, energy) and stat buffs on worn items, persuade and intimidate, armor penetration chains, damage resistance formula.
+description: Perks from equipped items with no script, timed damage boosts from a script, perk entry points, resist effects (poison, fire, radiation, energy) and stat buffs on worn items, persuade and intimidate, armor penetration chains, damage resistance formula.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-06
+verified: 2026-12-23
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -75,6 +75,12 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 
 ## Persuade and intimidate *(xEdit)*
 `Mod Charisma Challenge Chance` Add Value is persuade (Black Widow, Lady Killer: +10/+20/+30). `Mod Player Intimidation` exists but no vanilla perk uses it.
+
+## Timed damage boost from a script (played 2026-12-23, `fo4-pax` Berserker)
+- **Works:** a spell (fire and forget, self) whose effect applies a hidden perk for the spell's duration. Copy the `MGEF` `DATA` of the Fury chem's `FortifyMeleeDamageFury` (`00246C03`) and swap its perk id (`000628CB`) for ours; the perk is entry point `0x23`, multiply, with the weapon keywords as OR conditions. The script calls `spell.Cast(player, player)`. Psycho and Overdrive use the same pattern (perk `00036941`, x1.25, all weapons). x1.10 showed in the Pip-Boy damage. Recasting while it runs keeps the boost on (second kill inside 10 s).
+- **Does not work:** vanilla `FortifyMeleeDamage` (`0004696E`, actor value `0x2DE`) at 0.10: the spell fired, the Pip-Boy damage did not move. The Grognak costume uses 0.25 on the same value, so a vanilla number is no proof. Yao Guai Roast uses 10.0 there; a large value was not tried.
+- **Test the result, not the cast:** a message saying "boost on" only proved the script ran. Have it report `HasPerk`, and compare the Pip-Boy number.
+- Fury's perk leaves out unarmed weapons; add `WeaponTypeUnarmed`.
 
 ## Melee damage for a worn piece (played 2026-12-06, `fo4-assault-frame`)
 - **The robot's own melee effect does nothing on a player.** `DLC01Bot_FortifyMeleeDmgEffect` acts on actor value `0x2DE`, which has no record in `Fallout4.esm` and no console name (`getav MeleeDamage` fails). Carry weight (`0x2DC`) and speed (`0x2DA`) from the same robot enchantments do work through an OMOD ActorValues pair (260 to 270 carry; speed 110 with two +5 parts).

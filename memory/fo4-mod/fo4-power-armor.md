@@ -3,7 +3,7 @@ name: fo4-power-armor
 description: Power armor modding - the race and skeleton, extra wearables on a suit (ArmorTypePower), arm mod connect points, body slots in use, how backpack mods attach, attach points, T-45 tiers and conflicts with popular mods.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-06
+verified: 2026-12-23
 ---
 Tags: *(in game)* tested by playing; *(read)* read from plugin or model files; *(inferred)* not tested. Source: PAX.
 
@@ -49,3 +49,12 @@ Most suit backpacks are **torso modifications**, which use no body slot. To stay
 - T-45 tiers A to F are mods in `ap_PowerArmor_Lining` with no model; the look comes from the `ap_PowerArmor_BodyMod` piece mod. Torso F needs Science 1 and Armorer 4.
 - More Power Armour Mods (6982) and PAMAP (4619) add slots by **overriding the base piece-model OMODs**, 24 records in common, so the last loaded wins. Combat Power Armor (7841) overrides nothing: its own armor and mods.
 - *(inferred)* Our own item with our own piece mod collides with neither, and gets neither's slots.
+
+## An effect that works only while another piece is worn *(in game, 2026-12-23)*
+- Put a marker keyword (`KYWD`) in the `KWDA` of the piece that must be worn. `WornHasKeyword` sees it on a worn power armor piece both as a condition and from a script (`Actor.WornHasKeyword`).
+- No script needed: the other piece's `EITM` enchantment holds the effect with a `CTDA` `WornHasKeyword` (function 682) after its `EFIT`. It switched off and on again with the marked piece, for actor value effects and for vanilla's add-perk effects.
+- A mod's (`OMOD`) own entries take no condition, so move the effect off the mod.
+- Vanilla Braced (`001833A0`) gives `ArmorBlockPercent` twice: 25 from its enchantment and 15 as a direct actor value entry *(read)*.
+- Check with `player.getav ArmorBlockPercent` and `player.hasperk <perk id>`.
+- When stripping keywords from a copied `ARMO`, rewrite `KSIZ` to match `KWDA`.
+- Example: `fo4-pax` `build/sentry.py`.
