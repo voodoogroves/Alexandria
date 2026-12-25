@@ -1,9 +1,9 @@
 ---
 name: fo4-power-armor
-description: Power armor modding - the race and skeleton, extra wearables on a suit (ArmorTypePower), arm mod connect points, body slots in use, how backpack mods attach, attach points, T-45 tiers and conflicts with popular mods.
+description: Power armor modding - the race and skeleton, extra wearables on a suit (ArmorTypePower), arm mod connect points, body slots in use, how backpack mods attach, attach points, T-45 tiers and conflicts with popular mods, higher jumps and a scripted jetpack flame.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 Tags: *(in game)* tested by playing; *(read)* read from plugin or model files; *(inferred)* not tested. Source: PAX.
 
@@ -58,3 +58,10 @@ Most suit backpacks are **torso modifications**, which use no body slot. To stay
 - Check with `player.getav ArmorBlockPercent` and `player.hasperk <perk id>`.
 - When stripping keywords from a copied `ARMO`, rewrite `KSIZ` to match `KWDA`.
 - Example: `fo4-pax` `build/sentry.py`.
+
+## Higher jumps and a jetpack flame from a script *(in game, 2026-12-24, `fo4-pax` Pack Pouncer)*
+- **Jump height:** a worn enchantment on the suit's torso with a value effect on `JumpHeightMult` `00249E95` works in power armor (magnitude 3 for about 3x). Effect data: `fo4-armor-records-from-scratch`, "Jump height".
+- **Seeing a jump:** poll the player's `GetAnimationVariableBool` for `bInJumpState` or `isJumping` every 0.1 s and act when it turns true. (The script reads both; which one fires was not separated.)
+- **Flame without a jetpack mod:** `VisualEffect` `JetpackFXve` `0006563C`, `Play(player)` once hangs the flame model on the wearer, unlit. `player.PlaySubGraphAnimation("jetpackStart")` lights it and `"jumpFall"` puts it out, so short waits between them make it sputter.
+- **The method carries over:** an attached effect model with a behavior file lists the events it obeys as plain text in `UniqueBehaviors\<name>\Behaviors\Behavior.hkx` (`strings`). *(read)*
+- Sounds used: `0516A8` thruster burst, `0E7C57` steam hiss. Script: `papyrus/PAX/PouncerSputter.psc`. Not checked: save and reload.
