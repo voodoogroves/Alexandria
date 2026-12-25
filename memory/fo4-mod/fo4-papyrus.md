@@ -3,7 +3,7 @@ name: fo4-papyrus
 description: Papyrus scripting basics checked against the vanilla sources - where the sources and compiler are, class hierarchy, inventory and hit events, message boxes, differences from Skyrim. Read before writing any script, holotape pickup unlocks.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 Compiling works on the Deck (setup and command in `fo4-deck-mo2-setup`) and our scripts run in game (2026-11-29). Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki; *(in game)* tested by playing. Working example: `fo4-pax` `papyrus/PAX/TorsoVolley.psc`.
 
@@ -38,6 +38,8 @@ A global function runs from the console: `cgf "NS:Script.Function" 60`. Put the 
 
 ## Blocking, firing, sound *(in game)*
 - A script sees a block, in power armor too: poll `GetAnimationVariableBool("IsBlocking")` (0.1 s timer) and act on the change.
+- A script sees a **gun bash**, hit or miss: `RegisterForAnimationEvent(player, "HitFrame")` in power armor, and check a gun is out (`GetEquippedItemType(0)` above 6). `weaponSwing` and `preHitFrame` come just before it (2026-12-24). Register again every few seconds: the suit has its own animation graph *(inferred)*. `OnHit`'s `abBashAttack` was wrong for one of the bashes, so do not use it.
+- Guns bash and cannot block (block is aim with a gun out); melee and fists block and cannot bash (owner). For "when I defend myself", listen to both: `fo4-pax` `papyrus/PAX/Defend.psc`.
 - `Weapon.Fire(source, ammo)` takes **no** ammo from the player: remove it yourself.
 - A script-fired shot **does not spread**, whatever the aim model says. For a fan, fire one-pellet shots from several `XMarker` (`0000003B`) points, each turned at random. A copy of a weapon record can set damage and pellet count (double barrel: damage `<H` at `DNAM` 67, pellets at `FNAM` 28).
 - Shots from markers give **no XP**. One extra shot with the player as source was enough for a kill's full XP.
