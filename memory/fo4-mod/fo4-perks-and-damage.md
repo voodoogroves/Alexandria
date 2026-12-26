@@ -3,7 +3,7 @@ name: fo4-perks-and-damage
 description: Perks from equipped items with no script, timed damage boosts from a script, perk entry points, resist effects (poison, fire, radiation, energy) and stat buffs on worn items, persuade and intimidate, armor penetration chains, damage resistance formula.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-23
+verified: 2026-12-26
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -30,6 +30,7 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 
 - Entry point **Mod Target Damage Resistance**, function **Multiply Value** (or "Multiply 1 + Actor Value Mult" with an actor value): the target's resistance is multiplied. 0.70 ignores 30%, 0.0 ignores all. *(in game)*
 - A perk entry has condition **tabs**: 0 = attacker (the player), 1 = weapon, 2 = target. `HasKeyword` on the weapon tab matches a keyword on the equipped weapon (including keywords an OMOD added). `WornHasKeyword` on the attacker tab matches any worn item with the keyword. Both verified. *(in game)*
+- **Exact weapons on the weapon tab:** `GetIsID` (72), one per weapon joined with OR, or `IsInList` (372) on a form list. The list can start empty and be filled by a script (`FormList.AddForm` with `Game.GetFormFromFile`), so an optional pack's weapons need no master. It goes by record, not name: Nuka-World's `DLC04_Sledgehammer_Pack` is separate from the base Sledgehammer, so search every DLC for look-alikes. The Pip-Boy rounds down (11 x 1.25 shows 13). *(in game, 2026-12-26)*
 - **Several entries multiply.** A second entry with multiplier 0.0 and an extra condition zeroes the product, so a "bonus" item can be a bare keyword on a worn item; no script and no per-item perk. *(in game)*
 - Vanilla non-legendary melee penetration is one entry in the base `PlayerPerk` (`00056DD7`): 0.85 when the weapon has `ap_melee_ArmorPenetrate`. Copying `PlayerPerk` and keeping one effect makes a clean starting point. *(xEdit)*
 
