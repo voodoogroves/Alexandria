@@ -19,6 +19,10 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - **On-hit spell:** entry point 51 (Apply Combat Hit Spell), function 10, parameter type 5, data = a `SPEL`. Copy the spell header (`SPIT`) from Rusty Knuckles' `0014615A` and the effect entries from weapon enchantments: `EnchWeapModBleed` `0009733E` and `ench_mod_LegendaryWeapon_DamagePoison` `00085700` gave bleed and poison.
 - **Damage:** entry point 35, multiply value (1.25 used). **Armor penetration:** entry point 37, multiply value (0.75 used). Both seen working; amounts not measured.
 
+## Longer grenade throws *(in game, 2026-12-26, PAX Sapper)*
+- Entry point 103 (Mod Actor Grenade Speed Mult), function 3 (multiply), one condition tab: works, 1.4 throws clearly farther. Vanilla uses it nowhere.
+- **The aiming arc does not follow it.** Demolition Expert 2 only switches the arc on (entry point 133, set to 1); no game setting for the arc was found.
+
 ## Adding a prompt to an object *(wiki "Perk Entry Point", not tried)*
 - The **Activate** entry point adds a choice beside the normal activation prompt (button label, optional **Replace Default**, script fragment given the target and the actor). It adds an interaction without editing the object's base record.
 
