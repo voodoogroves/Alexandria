@@ -105,3 +105,5 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - Works on a perk entry (Mod Attack Damage x3, condition on tab 0, the perk's owner; the Pip-Boy shows the new number) and on an ability's effect (+5 Luck). Vanilla's Nuclear Physicist asks the same way.
 - Works in a holotape menu too, run on the player by reference. Example: `fo4-pax` `build/test/build_training.py`.
 - To spawn for tests: bare frame without a core `0x02079E`, full T-60 `0x17FB0A`, fusion core `0x075FE4`.
+- **Blocking from a perk** *(in game, 2026-12-27)*: an ability effect shaped like `AbFortifyLuck` (archetype 34) on `ArmorBlockPercent` (`0x18330E`) shows in `getav` (+15). Vanilla's own Braced enchantment (archetype 0) does not show there.
+- **No burning, by perk** *(in game, "seems to work", 2026-12-27)*: entry `Mod Incoming Spell Magnitude` (`0x29`) set to 0, for effects with `DamageTypeFire` and a list of fire spells by ID. The list: `fo4-pax` `build/training.py`, `FIRES`.
