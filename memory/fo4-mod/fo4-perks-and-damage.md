@@ -3,7 +3,7 @@ name: fo4-perks-and-damage
 description: Perks from equipped items with no script, timed damage boosts from a script, perk entry points, resist effects (poison, fire, radiation, energy) and stat buffs on worn items, persuade and intimidate, armor penetration chains, damage resistance formula.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-26
+verified: 2026-12-27
 ---
 Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(inferred)* not tested. Setup: Proton 11.0, FO4Edit 4.1.5f, game 1.11.240.
 
@@ -99,3 +99,9 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - **Brick Ram (brick left arm):** a hidden perk with entry 35 x1.10 (a vanilla Brawling arm lining's size) and entry 37 x0.90 (10% of the target's armor, a Weighted lining's size), both unarmed-only. Worked in game.
 - **Torso guns:** a constant enchantment on the torso runs a script through a copy of the Medic Pump's effect (`PA_MedicPumpEffect`): fires on a new block, one shell, 9 pellets of 5 damage in a 30 degree fan. A script's shot does not spread, so each pellet is fired from its own invisible `XMarker` turned at random; the wearer's own pellet gives the XP. Worked, but is the most fragile piece (script, ammo, polling timer).
 - **Why retired:** too much clever stacking. The later sets lock a vanilla mod on each limb piece instead (e.g. Hydraulic Bracers, Calibrated Shocks, a Misc helmet mod), which reads better and needs no script or new perk. The mechanism notes above stay valid if the idea is wanted again.
+
+## Perks that work only in power armor *(in game, 2026-12-27, PAX training test)*
+- Condition `WornHasKeyword` (682) with `ArmorTypePower` (`0x04D8A1`) equal to 1. True in a **bare frame** as well as a full T-60: the frame carries the keyword. It switches off again on leaving.
+- Works on a perk entry (Mod Attack Damage x3, condition on tab 0, the perk's owner; the Pip-Boy shows the new number) and on an ability's effect (+5 Luck). Vanilla's Nuclear Physicist asks the same way.
+- Works in a holotape menu too, run on the player by reference. Example: `fo4-pax` `build/test/build_training.py`.
+- To spawn for tests: bare frame without a core `0x02079E`, full T-60 `0x17FB0A`, fusion core `0x075FE4`.
