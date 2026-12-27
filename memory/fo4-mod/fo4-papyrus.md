@@ -3,7 +3,7 @@ name: fo4-papyrus
 description: Papyrus scripting basics checked against the vanilla sources - where the sources and compiler are, class hierarchy, inventory and hit events, message boxes, differences from Skyrim. Read before writing any script, holotape pickup unlocks.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-12-24
+verified: 2026-12-27
 ---
 Compiling works on the Deck (setup and command in `fo4-deck-mo2-setup`) and our scripts run in game (2026-11-29). Tags: *(source)* read from the vanilla `.psc` files; *(wiki)* offline CK wiki; *(in game)* tested by playing. Working example: `fo4-pax` `papyrus/PAX/TorsoVolley.psc`.
 
@@ -26,6 +26,7 @@ In the `Fallout 4` game folder, from the Creation Kit install:
 - `Game.GetFormFromFile(formID, "File.esp")` looks up a form by the ID in that file. It takes a number, not an EditorID.
 - `Message.Show()` on a message-box `MESG` waits and returns the button index; it returns -1 if not a message box or on failure. Buttons can carry conditions *(wiki)*.
 - Terminal fragment scripts extend `Terminal` and run when a menu item is chosen *(wiki)*.
+- **A holotape menu with conditions works** *(in game, 2026-12-27, PAX training test)*: items and body texts take conditions (`HasPerk`, `GetBaseValue` run on the player), an item's fragment ran `SetValue` and `AddPerk`, the page redrew by itself, and the perk showed in the Pip-Boy. **Two body texts whose conditions both passed: only the first showed.** Make texts mutually exclusive. Example: `fo4-pax` `build/test/build_training.py`.
 
 ## Quick spikes with no plugin *(in game)*
 A global function runs from the console: `cgf "NS:Script.Function" 60`. Put the loose `.pex` in an MO2 mod and tick it.
