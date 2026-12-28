@@ -107,3 +107,8 @@ Tags: *(in game)* tested by playing; *(xEdit)* read from the vanilla records; *(
 - To spawn for tests: bare frame without a core `0x02079E`, full T-60 `0x17FB0A`, fusion core `0x075FE4`.
 - **Blocking from a perk** *(in game, 2026-12-27)*: an ability effect shaped like `AbFortifyLuck` (archetype 34) on `ArmorBlockPercent` (`0x18330E`) shows in `getav` (+15). Vanilla's own Braced enchantment (archetype 0) does not show there.
 - **No burning, by perk** *(in game, "seems to work", 2026-12-27)*: entry `Mod Incoming Spell Magnitude` (`0x29`) set to 0, for effects with `DamageTypeFire` and a list of fire spells by ID. The list: `fo4-pax` `build/training.py`, `FIRES`.
+
+## Persuasion chance by perk *(in game, 2026-12-27)*
+- Entry point `0x5F` ("Mod Charisma Challenge Chance"), function 2 (add), 2 tabs: tab 0 the player, tab 1 the one spoken to. Lady Killer and Black Widow add 10 / 20 / 30. Works with a power armor condition on tab 0. No script can read the chance: test with a +100 copy at Charisma 1.
+- **An intercom is a talking activator, neither man nor woman.** `GetIsSex(male) == 1` misses it (no effect at Vault 81's door); `GetIsSex(female) == 0` covers it, and the entry then works there.
+- A dialogue line's difficulty is `INCC` on its `INFO` record (under the `QUST` group): 1 easy, 2 medium, 3 hard, 5 to 7 the same but repeatable.
