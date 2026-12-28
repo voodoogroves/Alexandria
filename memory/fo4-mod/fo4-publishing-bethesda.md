@@ -9,7 +9,7 @@ Done once, for `assaultron-armor` (PlayStation, 2026-12-07). Nexus is separate (
 
 ## Console rules (searched 2026-12-07; sources conflict on dates)
 - External assets were barred on PlayStation from 2016. By 2026 reports (Bethesda update notes for 1.45, a NoobFeed article, a Google summary) they are **allowed**: our script-built meshes uploaded fine. Storage is 15 GB on PlayStation (from 1 GB). A mod with no scripts and no sounds is the least restricted kind.
-- **Custom scripts on PlayStation: probably not possible** (searched 2026-12-27). The file types reported as added by the August 2026 update (`.nif`, `.dds`, `.bink`, `.cdx`, `.csg`, `.wav`, `.fuz`) do not include `.pex`, and a Creations author says their PlayStation mods could not use scripts. No official statement found.
+- **Custom scripts on PlayStation: they appear to work** (owner, 2026-12-27: Cheat Terminal works on PlayStation). The PC archive of Cheat Terminal holds 1,442 `.pex` files and nothing else, so it cannot do its job without scripts; the PlayStation archive itself was not read. None of our own scripts has been tried there: `assaultron-armor` 1.0 to 1.3 and the Regalia have none. Web searches and older mod pages say scripts are barred; they look out of date, so trust the owner's console and a test upload over them. F4SE is still PC only.
 - The Steam Deck runs the **PC (Windows)** build through Proton: PC and Deck players use the PC archives. Each console platform needs its own archive.
 
 ## Getting the Creation Kit to see the plugin
