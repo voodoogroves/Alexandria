@@ -19,6 +19,13 @@ Tags: *(in game)* seen by playing; *(plugin files)* read from saved plugins. Wor
 - Check that no other loaded plugin overrides the same cells.
 - `No Respawn` on a placed object is record flag `0x40000000`. Behaviour after an area reset was not yet checked.
 
+## Exact heights from the vanilla models *(plugin files, 2026-12-27; not yet seen in game)*
+Worked example: `fo4-pax/build/places.py`.
+- Surface height = the supporting reference's model vertices, times its `XSCL` scale, turned, plus its position. **Do not skip `XSCL`:** crates at 1.5 and billboards at 0.5 are common. `OBND` includes handles, so it can sit above the real top.
+- Rotation order in `DATA`: turn (z) first, then y, then x, each clockwise. So everything on one sloped floor shares the same x and y tilt, whatever way it faces. For a slope: x = -(rise per unit north), y = rise per unit east.
+- To hold an item still, do as the game's `DefaultDisableHavokOnLoad`: `OnLoad`, `SetMotionType(Motion_Keyframed)`, then `MoveToMyEditorLocation()`.
+- Before choosing a spot, look for references with `XESP` (enable parent) or the Initially Disabled flag (`0x800`) near it: quest areas such as Cambridge Police Station swap furniture and crates.
+
 ## A dead body
 - Base: a copy of `Loot_CorpseSettlerFemale_Empty` `0020A578` (no respawn). Clear "Use template: base data" (`ACBS` template flag bit 7), or it takes the template's name. *(in game)*
 - The placed `ACHR` needs **Starts Dead** (`0x200`) and a saved pose: copy `XRGD` and `XRGB` from a vanilla placement (e.g. `ACHR` `001289CF`). Without them it stood upright in a T-pose. *(in game)*
