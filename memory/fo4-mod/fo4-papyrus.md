@@ -67,3 +67,9 @@ Skyrim tutorials and AI-written code often use Skyrim idioms. Check every functi
 - Our own records from a script: `Game.GetFormFromFile(0x000008EE, "PAX.esp")` with the file-local ID (below `0x1000` for a light plugin). A start event is clamped to the set size so a stray one cannot stick the count.
 - The disguise script (`fo4-pax` `papyrus/PAX/SuperDisguise.psc`): joins `SuperMutantFaction` out of combat; the first hit by the player or a companion on a mutant or hound blows the cover; it returns after 20 quiet seconds; its `Debug.Notification` lines are test notices.
 - Keep the test mod's scripts of the same name unticked beside the real plugin.
+
+## Spending and reading perk points (2026-12-27; read from `Fallout4.exe` 1.11.240, not tried in game)
+- `Game.AddPerkPoints(n)` returns at once when `n <= 0` or the player already has 255: `-1` does nothing.
+- `n = 2147483647` overflows and leaves one point less for counts 1 to 254, but **at 0 points it gives 255**, so the count must be known first.
+- No plain Papyrus function or condition that reads unspent points was found. The Pip-Boy menu holds `PerkPoints`; F4SE's `UI.Get` might read it (untested). F4SE is PC only.
+- `fo4-pax` therefore keeps its cost of one SPECIAL point (owner, 2026-12-27).

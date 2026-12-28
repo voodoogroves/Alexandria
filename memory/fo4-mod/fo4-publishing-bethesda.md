@@ -9,6 +9,7 @@ Done once, for `assaultron-armor` (PlayStation, 2026-12-07). Nexus is separate (
 
 ## Console rules (searched 2026-12-07; sources conflict on dates)
 - External assets were barred on PlayStation from 2016. By 2026 reports (Bethesda update notes for 1.45, a NoobFeed article, a Google summary) they are **allowed**: our script-built meshes uploaded fine. Storage is 15 GB on PlayStation (from 1 GB). A mod with no scripts and no sounds is the least restricted kind.
+- **Custom scripts on PlayStation: probably not possible** (searched 2026-12-27). The file types reported as added by the August 2026 update (`.nif`, `.dds`, `.bink`, `.cdx`, `.csg`, `.wav`, `.fuz`) do not include `.pex`, and a Creations author says their PlayStation mods could not use scripts. No official statement found.
 - The Steam Deck runs the **PC (Windows)** build through Proton: PC and Deck players use the PC archives. Each console platform needs its own archive.
 
 ## Getting the Creation Kit to see the plugin
