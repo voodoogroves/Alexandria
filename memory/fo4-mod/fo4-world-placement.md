@@ -1,9 +1,9 @@
 ---
 name: fo4-world-placement
-description: Placing things in the world with xEdit scripts - dead actors and poses, cell and worldspace overrides, containers that do not refill, loose items.
+description: Placing things in the world with xEdit scripts - dead actors and poses, cell and worldspace overrides, containers that do not refill, loose items, our own interior room with doors, ladder and navmesh.
 applies-to: [fo4-mod]
 kind: lookup
-verified: 2026-11-26
+verified: 2026-12-28
 ---
 Tags: *(in game)* seen by playing; *(plugin files)* read from saved plugins. Working script: `fo4-regalia-of-mystery/build/xedit/BuildWorld.pas`. Get coordinates with `player.getpos x`, `y`, `z`.
 
@@ -36,3 +36,12 @@ Worked example: `fo4-pax/build/places.py`.
 - Our own copy of a vanilla container: clear the Respawns flag (`DATA` bit `0x02`), remove `VMAD` and the vanilla items, add the item. *(in game; refill after a reset not yet checked)*
 - Add our own container rather than editing a shared base record.
 - Some meshes name no material to swap (`Suitcase01.nif`); the prewar suitcase mesh does.
+
+## Our own interior, from a copied vanilla room *(in game 2026-12-28)*
+Worked example: `fo4-pax/build/test/build_pax2.py` (plugin written directly, no Creation Kit). Doors both ways, a companion following in, walking and leaving, and a save made inside all worked.
+- Copy the `CELL` and its references under new ids. Drop `XCRI`, `XPRI`, `PCMB` and `VISI`: precombined meshes belong to the vanilla cell's id. Drop references' `EDID`, quest activators and unique loot. Lights carry record flag `0x100`; keep it.
+- **Navmesh:** copy the `NAVM` and patch bytes in `NVNM`: the cell id (offset 12), the door reference and its triangle, and door flag `0x400` on that triangle. Add a `NAVI` override (`00000FF1`) holding only `NVER` and our own patched `NVMI`. The inside door needs `XNDP` (navmesh, triangle).
+- **Load doors:** each door's `XTEL` names the other door and where the player lands (position and turn). Both are persistent (`0x400`, group type 8); the outdoor one goes in the worldspace's persistent cell (Commonwealth `00018AA2`), so the outdoor cell itself needs no override. A companion came along with no outdoor navmesh edit; other NPCs using such a door is untested.
+- A ladder is an ordinary load door: `LadderMetalTall01` `0001D2F9` (256 tall), static `00076486`.
+- **Seen from below, a trapdoor (`MetalTrapdoor01`) has no underside.** Turn it over: x = 180 degrees, and **negate the z turn**, because z is applied first and x last.
+- Before choosing a spot, scan every installed plugin for the cell: `fo4-pax` `work/scripts/scout.py` (local only, git-ignored).
